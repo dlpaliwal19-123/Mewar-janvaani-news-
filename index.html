@@ -87,7 +87,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans Devanagari","Mangal
 <div class="app">
   <header class="hdr">
     <div class="strip">
-      <div style="display:flex;align-items:center;gap:5px"><span class="dot"></span> <span id="ist">मेवाड़ जनवाणी न्यूज़ • लाइव</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><span class="dot"></span> <span id="ist">मेवाड़ जनवाणी न्यूज़ • लाइव</span> <span id="syncTag" style="background:rgba(255,255,255,.15);padding:1px 6px;border-radius:4px;font-size:10px">☁️</span></div>
       <div style="display:flex;gap:5px">
         <button type="button" class="mbtn" onclick="toggleDark()" id="tbtn">🌙 मोड</button>
         <button type="button" class="mbtn r" onclick="shareApp(0)">📤 Share App</button>
@@ -177,6 +177,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans Devanagari","Mangal
 
 <script id="LOCKED_DATA" type="application/json">null</script>
 <script>
+const FIREBASE_ENDPOINTS=[
+  "https://mewar-janvani-news-default-rtdb.firebaseio.com",
+  "https://mewar-janvani-news-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "https://mewar-janvani-news-default-rtdb.europe-west1.firebasedatabase.app"
+];
+let ACTIVE_FB_URL=FIREBASE_ENDPOINTS[0];
+
 const SVG_LOGO="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260"><circle cx="130" cy="130" r="124" fill="#ffffff" stroke="#d90429" stroke-width="8"/><circle cx="130" cy="130" r="114" fill="none" stroke="#1e3a8a" stroke-width="3.5"/><path d="M78 82 L96 52 L114 64 L130 38 L146 64 L164 52 L182 82 Z" fill="#92400e"/><rect x="129" y="14" width="2.5" height="24" fill="#111"/><rect x="131.5" y="14" width="22" height="5" fill="#f97316"/><rect x="131.5" y="19" width="22" height="5" fill="#ffffff"/><rect x="131.5" y="24" width="22" height="5" fill="#16a34a"/><rect x="56" y="90" width="148" height="40" rx="9" fill="#d90429"/><text x="130" y="120" font-family="sans-serif" font-size="31" font-weight="900" fill="#ffffff" text-anchor="middle">मेवाड़</text><rect x="46" y="134" width="168" height="40" rx="9" fill="#1e3a8a"/><text x="130" y="164" font-family="sans-serif" font-size="29" font-weight="900" fill="#ffffff" text-anchor="middle">जनवाणी</text><rect x="142" y="176" width="72" height="25" rx="7" fill="#d90429"/><text x="178" y="194" font-family="sans-serif" font-size="17" font-weight="900" fill="#ffffff" text-anchor="middle">न्यूज़</text><g transform="rotate(-24 58 182)"><rect x="48" y="162" width="16" height="42" rx="6" fill="#111827"/><circle cx="56" cy="156" r="13" fill="#374151"/><rect x="40" y="174" width="32" height="14" rx="3" fill="#d90429"/><text x="56" y="184" font-family="sans-serif" font-size="8" font-weight="900" fill="#fff" text-anchor="middle">NEWS</text></g><text x="130" y="218" font-family="sans-serif" font-size="11" font-weight="800" fill="#111827" text-anchor="middle">जनता की आवाज़, हर खबर आपके पास</text><text x="130" y="234" font-family="sans-serif" font-size="10" font-weight="700" fill="#1e3a8a" text-anchor="middle">बेगू • चित्तौड़गढ़ • राजस्थान</text></svg>');
 
 function mkBanner(c1,c2,t1,t2){
@@ -195,7 +202,7 @@ let APP_STATE={
     insta:"Mewar janvani news",
     yt:"@MewarJanvaniNews",
     phone:"7737976225",
-    url:"",
+    url:"https://dlpaliwal19-123.github.io/Mewar-janvaani-news-",
     logo:SVG_LOGO,
     pass:"admin123"
   },
@@ -218,8 +225,9 @@ let UI={cat:"Home",view:"home",font:16,adminAuth:false,adminTab:"news",editId:nu
 function toast(m){
   const t=document.getElementById("toast");
   t.textContent=m;t.classList.add("show");
-  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),3200);
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),3400);
 }
+function setSyncTag(txt){const el=document.getElementById("syncTag");if(el)el.textContent=txt}
 
 function istNow(){
   const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
@@ -231,7 +239,7 @@ function istNow(){
 }
 setInterval(()=>{const el=document.getElementById("ist");if(el)el.textContent=istNow().full},1000);
 
-/* IndexedDB + LocalStorage Dual Persistence */
+/* IndexedDB + LocalStorage + Firebase Cloud Sync */
 function idbOpen(){
   return new Promise((res,rej)=>{
     if(!window.indexedDB)return rej("no-idb");
@@ -256,9 +264,54 @@ async function idbGet(k){
   }catch(e){return null}
 }
 
-function saveState(){
+async function fbPutState(stateObj){
+  setSyncTag("☁️ सेव हो रहा है...");
+  const payload=JSON.stringify({
+    cfg:stateObj.cfg,
+    cats:stateObj.cats,
+    brk:stateObj.brk,
+    news:stateObj.news,
+    updatedAt:Date.now()
+  });
+  for(const base of [ACTIVE_FB_URL,...FIREBASE_ENDPOINTS.filter(u=>u!==ACTIVE_FB_URL)]){
+    try{
+      const res=await fetch(base+"/mj_state.json",{
+        method:"PUT",
+        headers:{"Content-Type":"application/json"},
+        body:payload
+      });
+      if(res.ok){
+        ACTIVE_FB_URL=base;
+        setSyncTag("☁️ Live");
+        return true;
+      }
+    }catch(e){}
+  }
+  setSyncTag("⚠️ Offline");
+  return false;
+}
+
+async function fbGetState(){
+  for(const base of [ACTIVE_FB_URL,...FIREBASE_ENDPOINTS.filter(u=>u!==ACTIVE_FB_URL)]){
+    try{
+      const res=await fetch(base+"/mj_state.json?t="+Date.now(),{cache:"no-store"});
+      if(res.ok){
+        ACTIVE_FB_URL=base;
+        const data=await res.json();
+        setSyncTag("☁️ Live");
+        return data;
+      }
+    }catch(e){}
+  }
+  setSyncTag("⚠️ Offline");
+  return null;
+}
+
+async function saveState(){
   idbSet("mj_state",APP_STATE);
   try{localStorage.setItem("mj_news_v5",JSON.stringify(APP_STATE))}catch(e){}
+  const ok=await fbPutState(APP_STATE);
+  if(!ok)toast("⚠️ इंटरनेट या Firebase Rules जांचें (ऑनलाइन सेव नहीं हो पाया)");
 }
 
 async function initData(){
@@ -274,11 +327,26 @@ async function initData(){
   if(idbVal&&idbVal.cfg){
     APP_STATE=Object.assign(APP_STATE,idbVal);
     renderAll();
+  }
+  // Load permanent cloud data from Firebase
+  setSyncTag("☁️ लोड हो रहा है...");
+  const cloud=await fbGetState();
+  if(cloud&&cloud.news&&Array.isArray(cloud.news)){
+    if(cloud.cfg)APP_STATE.cfg=Object.assign(APP_STATE.cfg,cloud.cfg);
+    if(cloud.cats&&cloud.cats.length)APP_STATE.cats=cloud.cats;
+    if(cloud.brk&&cloud.brk.length)APP_STATE.brk=cloud.brk;
+    APP_STATE.news=cloud.news;
+    idbSet("mj_state",APP_STATE);
+    try{localStorage.setItem("mj_news_v5",JSON.stringify(APP_STATE))}catch(e){}
+    renderAll();
     checkDeepLink();
+  }else if(cloud===null){
+    // First-time seed into Firebase so DB is initialized
+    fbPutState(APP_STATE);
   }
 }
 
-/* Canvas Image Compression (~600px JPEG) */
+/* Canvas Image Compression (~550px JPEG for fast Firebase sync) */
 function compressImg(file,maxW,q){
   return new Promise(res=>{
     const r=new FileReader();
@@ -305,7 +373,7 @@ function getBaseUrl(){
   if(location.protocol==="http:"||location.protocol==="https:"){
     return(location.origin+location.pathname).replace(/\/+$/,"");
   }
-  let u=(APP_STATE.cfg.url||"").trim();
+  let u=(APP_STATE.cfg.url||"https://dlpaliwal19-123.github.io/Mewar-janvaani-news-").trim();
   if(!u)return"";
   return(/^https?:\/\//i.test(u)?u:"https://"+u).replace(/\/+$/,"");
 }
@@ -354,24 +422,24 @@ function renderHeader(){
   document.getElementById("brkMarq").textContent=APP_STATE.brk.join("   ★   ");
 }
 
-function toggleDark(){APP_STATE.dark=!APP_STATE.dark;saveState();renderHeader()}
+function toggleDark(){APP_STATE.dark=!APP_STATE.dark;idbSet("mj_state",APP_STATE);try{localStorage.setItem("mj_news_v5",JSON.stringify(APP_STATE))}catch(e){}renderHeader()}
 function pickCat(c){UI.cat=c;UI.view="home";renderAll()}
 function goHome(){UI.cat="Home";UI.view="home";renderAll()}
 function goView(v){UI.view=v;renderAll()}
 
 function editReg(){
   const v=prompt("नया रजिस्ट्रेशन नंबर दर्ज करें:",APP_STATE.cfg.reg);
-  if(v&&v.trim()){APP_STATE.cfg.reg=v.trim();saveState();renderHeader();toast("✅ रजिस्ट्रेशन नंबर अपडेट हो गया")}
+  if(v&&v.trim()){APP_STATE.cfg.reg=v.trim();saveState();renderHeader();toast("✅ रजिस्ट्रेशन नंबर ऑनलाइन अपडेट हो गया")}
 }
 
 async function uploadLogo(e){
   const f=e.target.files&&e.target.files[0];if(!f)return;
-  toast("लोगो अपलोड हो रहा है...");
-  APP_STATE.cfg.logo=await compressImg(f,300,0.86);
-  saveState();renderHeader();
+  toast("लोगो अपलोड व ऑनलाइन सेव हो रहा है...");
+  APP_STATE.cfg.logo=await compressImg(f,280,0.84);
+  await saveState();renderHeader();
   if(UI.view==="contact")renderContact();
   if(document.getElementById("adminModal").classList.contains("open"))renderAdmin();
-  toast("✅ नया लोगो लग गया! परमानेंट लॉक करने हेतु 'परमानेंट ऐप फाइल डाउनलोड करें' दबाएं।");
+  toast("✅ नया लोगो परमानेंट ऑनलाइन सेव हो गया!");
 }
 
 function openBreaking(){
@@ -448,7 +516,7 @@ function doSearch(){
 
 async function onQPhoto(e){
   const f=e.target.files&&e.target.files[0];if(!f)return;
-  UI.qPhoto=await compressImg(f,600,0.8);
+  UI.qPhoto=await compressImg(f,550,0.75);
   const im=document.getElementById("qPrev");
   if(im){im.src=UI.qPhoto;im.classList.remove("hide")}
   toast("✓ फोटो जुड़ गई है!");
@@ -462,13 +530,12 @@ function renderWrite(){
       <button type="button" class="cbtn" onclick="openAdmin()">Admin →</button>
     </div>
     ${last?`<div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:12px;padding:11px;margin-bottom:12px;color:#065f46">
-      <div style="font-size:12px;font-weight:900">✅ खबर फोटो सहित प्रकाशित हो गई!</div>
+      <div style="font-size:12px;font-weight:900">✅ खबर फोटो सहित परमानेंट ऑनलाइन प्रकाशित हो गई!</div>
       <div style="font-size:13.5px;font-weight:800;margin:4px 0">${last.title}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
         <button type="button" class="cbtn wa" onclick="shareNews('${last.id}','wa')">📲 WhatsApp शेयर</button>
         <button type="button" class="cbtn" onclick="shareNews('${last.id}','copy')">🔗 लिंक कॉपी</button>
         <button type="button" class="cbtn" onclick="openNews('${last.id}')">👁️ खबर खोलें</button>
-        <button type="button" class="cbtn" style="background:#1e3a8a;color:#fff" onclick="exportHtml()">💾 परमानेंट फाइल डाउनलोड</button>
       </div>
     </div>`:""}
     <div class="fg"><label class="fl">मुख्य हेडिंग *</label><input id="wt" class="fi" placeholder="खबर की मुख्य हेडिंग लिखें..."></div>
@@ -495,7 +562,7 @@ function renderWrite(){
   </div>`;
 }
 
-function pubWrite(mode){
+async function pubWrite(mode){
   const title=(document.getElementById("wt")?.value||"").trim();
   if(!title){toast("कृपया मुख्य हेडिंग लिखें!");return}
   const cat=document.getElementById("wc").value;
@@ -514,9 +581,11 @@ function pubWrite(mode){
     img:UI.qPhoto||mkBanner("#8b0000","#d90429",cat+" समाचार",city+" • मेवाड़ जनवाणी"),
     hero,isBrk,st
   });
-  UI.qPhoto="";UI.lastId=id;saveState();renderHeader();
+  UI.qPhoto="";UI.lastId=id;
+  await saveState();
+  renderHeader();
   if(mode==="wa"){renderWrite();shareNews(id,"wa")}
-  else{toast(st==="draft"?"✅ Draft में सेव हो गया":"✅ खबर फोटो सहित प्रकाशित हो गई!");renderWrite()}
+  else{toast(st==="draft"?"✅ Draft में सेव हो गया":"✅ खबर परमानेंट ऑनलाइन प्रकाशित हो गई!");renderWrite()}
 }
 
 function renderContact(){
@@ -536,7 +605,7 @@ function renderContact(){
       <div class="fg" style="background:var(--muted);padding:10px;border-radius:10px"><div style="font-size:11px;color:var(--dim)">YouTube Channel</div><a href="${ytUrl}" target="_blank" style="font-weight:800;color:#d90429">${c.yt}</a></div>
     </div>
     <a href="${waLink}" target="_blank" class="btn grn" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">💬 WhatsApp पर संपर्क करें (${c.phone})</a>
-    <button type="button" class="btn blu" style="margin-bottom:8px" onclick="exportHtml()">💾 परमानेंट ऐप फाइल डाउनलोड करें (Logo + खबरें सेव करें)</button>
+    <button type="button" class="btn blu" style="margin-bottom:8px" onclick="exportHtml()">💾 बैकअप HTML फाइल डाउनलोड करें</button>
     <button type="button" class="btn red" onclick="openAdmin()">🛡️ एडमिन पैनल खोलें (पासवर्ड: admin123)</button>
   </div>`;
 }
@@ -556,7 +625,7 @@ function openNews(id){
         <strong style="font-size:12px">छोटा डायरेक्ट लिंक (?n=${n.id}):</strong>
         <button type="button" class="cbtn" onclick="testLink('${n.id}')">🧪 लिंक टेस्ट करें</button>
       </div>
-      <div style="font-size:11.5px;margin-bottom:8px;word-break:break-all;color:var(--sub)">${u||"नोट: इसे Netlify Drop / GitHub Pages पर अपलोड करते ही छोटा लिंक (?n="+n.id+") WhatsApp पर सीधे खुलने लगेगा।"}</div>
+      <div style="font-size:11.5px;margin-bottom:8px;word-break:break-all;color:var(--sub)">${u}</div>
       <div class="g2">
         <button type="button" class="btn grn" onclick="shareNews('${n.id}','wa')">📲 WhatsApp शेयर</button>
         <button type="button" class="btn drk" onclick="shareNews('${n.id}','copy')">🔗 छोटा लिंक कॉपी</button>
@@ -577,7 +646,7 @@ function openAdmin(){document.getElementById("adminModal").classList.add("open")
 
 async function onAPhoto(e){
   const f=e.target.files&&e.target.files[0];if(!f)return;
-  UI.aPhoto=await compressImg(f,600,0.8);
+  UI.aPhoto=await compressImg(f,550,0.75);
   const im=document.getElementById("aPrev");if(im){im.src=UI.aPhoto;im.classList.remove("hide")}
   toast("✓ फोटो तैयार है!");
 }
@@ -608,7 +677,7 @@ function renderAdmin(){
       <button type="button" class="pill ${UI.adminTab==='news'?'act':''}" onclick="UI.adminTab='news';UI.editId=null;renderAdmin()">सभी खबरें</button>
       <button type="button" class="pill ${UI.adminTab==='form'?'act':''}" onclick="UI.adminTab='form';UI.editId=null;UI.aPhoto='';renderAdmin()">+ नई/एडिट खबर</button>
       <button type="button" class="pill ${UI.adminTab==='cfg'?'act':''}" onclick="UI.adminTab='cfg';renderAdmin()">सेटिंग्स व IDs</button>
-      <button type="button" class="pill" style="background:#16a34a;color:#fff" onclick="exportHtml()">💾 परमानेंट ऐप फाइल डाउनलोड करें</button>
+      <button type="button" class="pill" style="background:#16a34a;color:#fff" onclick="saveState().then(()=>toast('☁️ Firebase से सिंक हो गया!'))">☁️ Cloud Sync</button>
     </div>
     ${UI.adminTab==="news"?APP_STATE.news.map(n=>`<div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <div style="flex:1;min-width:0">
@@ -646,14 +715,14 @@ function renderAdmin(){
     </div>`:""}
     ${UI.adminTab==="cfg"?`<div class="panel">
       <div class="fg"><label class="fl">ओरिजिनल लोगो अपलोड / बदलें</label><input type="file" accept="image/*" class="fi" onchange="uploadLogo(event)"></div>
-      <div class="fg"><label class="fl">होस्टेड ऐप URL (Netlify / GitHub Pages लिंक)</label><input id="c-url" class="fi" value="${c.url}" placeholder="https://your-app.netlify.app"></div>
+      <div class="fg"><label class="fl">होस्टेड ऐप URL (GitHub Pages लिंक)</label><input id="c-url" class="fi" value="${c.url}" placeholder="https://dlpaliwal19-123.github.io/Mewar-janvaani-news-"></div>
       <div class="fg"><label class="fl">रजिस्ट्रेशन संख्या</label><input id="c-reg" class="fi" value="${c.reg}"></div>
       <div class="fg"><label class="fl">मुख्य संपादक / रिपोर्टर</label><input id="c-rep" class="fi" value="${c.rep}"></div>
       <div class="fg"><label class="fl">Email ID (अंग्रेजी में)</label><input id="c-mail" class="fi" value="${c.email}"></div>
       <div class="fg"><label class="fl">Instagram ID (अंग्रेजी में)</label><input id="c-inst" class="fi" value="${c.insta}"></div>
       <div class="fg"><label class="fl">YouTube Channel ID (अंग्रेजी में)</label><input id="c-yt" class="fi" value="${c.yt}"></div>
       <div class="fg"><label class="fl">WhatsApp संपर्क नंबर</label><input id="c-ph" class="fi" value="${c.phone}"></div>
-      <button type="button" class="btn red" style="margin-bottom:8px" onclick="saveCfg()">✅ सभी सेटिंग्स सेव करें</button>
+      <button type="button" class="btn red" style="margin-bottom:8px" onclick="saveCfg()">✅ सभी सेटिंग्स ऑनलाइन सेव करें</button>
       <div class="g2">
         <button type="button" class="btn drk" onclick="exportJson()">📤 JSON बैकअप</button>
         <label class="btn blu" style="text-align:center;display:block">📥 JSON रीस्टोर<input type="file" accept=".json" style="display:none" onchange="importJson(event)"></label>
@@ -663,10 +732,10 @@ function renderAdmin(){
 
 function doLogin(){if(document.getElementById("apass").value===APP_STATE.cfg.pass){UI.adminAuth=true;renderAdmin()}else toast("❌ गलत पासवर्ड")}
 function startEdit(id){UI.editId=id;UI.aPhoto="";UI.adminTab="form";renderAdmin()}
-function togglePub(id){const n=APP_STATE.news.find(x=>x.id===id);if(n){n.st=n.st==="published"?"draft":"published";saveState();renderAdmin();renderAll();toast("✅ स्थिति बदल दी गई")}}
-function delNews(id){APP_STATE.news=APP_STATE.news.filter(x=>x.id!==id);saveState();renderAdmin();renderAll();toast("खबर हटा दी गई")}
+async function togglePub(id){const n=APP_STATE.news.find(x=>x.id===id);if(n){n.st=n.st==="published"?"draft":"published";await saveState();renderAdmin();renderAll();toast("✅ स्थिति ऑनलाइन बदल दी गई")}}
+async function delNews(id){APP_STATE.news=APP_STATE.news.filter(x=>x.id!==id);await saveState();renderAdmin();renderAll();toast("खबर हटा दी गई")}
 
-function saveAdminNews(st){
+async function saveAdminNews(st){
   const title=(document.getElementById("at")?.value||"").trim();
   if(!title){toast("कृपया मुख्य हेडिंग लिखें!");return}
   const cat=document.getElementById("ac").value;
@@ -689,11 +758,12 @@ function saveAdminNews(st){
       hero,isBrk,st
     });
   }
-  UI.editId=null;UI.aPhoto="";UI.adminTab="news";saveState();renderAdmin();renderAll();
-  toast(st==="published"?"✅ खबर प्रकाशित हो गई!":"✅ Draft में सेव हो गई!");
+  UI.editId=null;UI.aPhoto="";UI.adminTab="news";
+  await saveState();renderAdmin();renderAll();
+  toast(st==="published"?"✅ खबर परमानेंट ऑनलाइन प्रकाशित हो गई!":"✅ Draft में सेव हो गई!");
 }
 
-function saveCfg(){
+async function saveCfg(){
   APP_STATE.cfg.url=document.getElementById("c-url").value.trim();
   APP_STATE.cfg.reg=document.getElementById("c-reg").value.trim();
   APP_STATE.cfg.rep=document.getElementById("c-rep").value.trim();
@@ -701,7 +771,7 @@ function saveCfg(){
   APP_STATE.cfg.insta=document.getElementById("c-inst").value.trim();
   APP_STATE.cfg.yt=document.getElementById("c-yt").value.trim();
   APP_STATE.cfg.phone=document.getElementById("c-ph").value.trim();
-  saveState();renderAll();toast("✅ सभी सेटिंग्स और IDs सेव हो गईं!");
+  await saveState();renderAll();toast("✅ सभी सेटिंग्स और IDs ऑनलाइन सेव हो गईं!");
 }
 
 function exportJson(){
@@ -712,11 +782,10 @@ function exportJson(){
 function importJson(e){
   const f=e.target.files&&e.target.files[0];if(!f)return;
   const r=new FileReader();
-  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d&&d.cfg){APP_STATE=Object.assign(APP_STATE,d);saveState();renderAdmin();renderAll();toast("✅ बैकअप रीस्टोर हो गया!")}}catch(err){toast("❌ अमान्य JSON फाइल")}};
+  r.onload=async ev=>{try{const d=JSON.parse(ev.target.result);if(d&&d.cfg){APP_STATE=Object.assign(APP_STATE,d);await saveState();renderAdmin();renderAll();toast("✅ बैकअप रीस्टोर व ऑनलाइन सेव हो गया!")}}catch(err){toast("❌ अमान्य JSON फाइल")}};
   r.readAsText(f);
 }
 
-/* Permanent HTML File Serializer (Locks uploaded logo & all news+photos inside file) */
 function exportHtml(){
   const clone=document.documentElement.cloneNode(true);
   const sc=clone.querySelector("#LOCKED_DATA");
@@ -726,7 +795,7 @@ function exportHtml(){
   a.href=URL.createObjectURL(blob);
   a.download="mewar-janvani-news.html";
   a.click();
-  toast("✅ mewar-janvani-news.html डाउनलोड हो गई! इसमें आपका लोगो और सभी खबरें+फोटो परमानेंट लॉक हैं।");
+  toast("✅ बैकअप HTML फाइल डाउनलोड हो गई!");
 }
 
 function checkDeepLink(){
