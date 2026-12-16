@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#8b0000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:site_name" content="मेवाड़ जनवाणी न्यूज़">
+<meta property="og:title" content="मेवाड़ जनवाणी न्यूज़ - जनता की आवाज़, हर खबर आपके पास">
+<meta property="og:description" content="बेगू, रावतभाटा, चित्तौड़गढ़ व राजस्थान की हर बड़ी और विश्वसनीय खबर पढ़ें। संपादक: दुर्गालाल पालीवाल">
+<meta property="og:type" content="article">
 <title>मेवाड़ जनवाणी न्यूज़ - जनता की आवाज़, हर खबर आपके पास</title>
 <style>
 :root{--bg:#f4f2ed;--card:#ffffff;--muted:#f1f5f9;--txt:#111827;--sub:#374151;--dim:#6b7280;--bdr:#e5e7eb;--red:#d90429;--dk:#8b0000;--gold:#fbbf24}
@@ -225,7 +229,7 @@ let UI={cat:"Home",view:"home",font:16,adminAuth:false,adminTab:"news",editId:nu
 function toast(m){
   const t=document.getElementById("toast");
   t.textContent=m;t.classList.add("show");
-  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),3400);
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),3600);
 }
 function setSyncTag(txt){const el=document.getElementById("syncTag");if(el)el.textContent=txt}
 
@@ -311,7 +315,7 @@ async function saveState(){
   idbSet("mj_state",APP_STATE);
   try{localStorage.setItem("mj_news_v5",JSON.stringify(APP_STATE))}catch(e){}
   const ok=await fbPutState(APP_STATE);
-  if(!ok)toast("⚠️ इंटरनेट या Firebase Rules जांचें (ऑनलाइन सेव नहीं हो पाया)");
+  if(!ok)toast("⚠️ इंटरनेट या Firebase Rules जांचें");
 }
 
 async function initData(){
@@ -328,7 +332,6 @@ async function initData(){
     APP_STATE=Object.assign(APP_STATE,idbVal);
     renderAll();
   }
-  // Load permanent cloud data from Firebase
   setSyncTag("☁️ लोड हो रहा है...");
   const cloud=await fbGetState();
   if(cloud&&cloud.news&&Array.isArray(cloud.news)){
@@ -341,12 +344,11 @@ async function initData(){
     renderAll();
     checkDeepLink();
   }else if(cloud===null){
-    // First-time seed into Firebase so DB is initialized
     fbPutState(APP_STATE);
   }
 }
 
-/* Canvas Image Compression (~550px JPEG for fast Firebase sync) */
+/* Canvas Image Compression (~550px JPEG) */
 function compressImg(file,maxW,q){
   return new Promise(res=>{
     const r=new FileReader();
@@ -368,12 +370,60 @@ function compressImg(file,maxW,q){
   });
 }
 
-/* Clean Short Direct Links (?n=ID) */
+/* Convert any image (DataURL or SVG) to JPEG File for WhatsApp Photo Sharing */
+function imgSrcToJpegFile(src,filename){
+  return new Promise(res=>{
+    const im=new Image();
+    im.crossOrigin="anonymous";
+    im.onload=()=>{
+      try{
+        const c=document.createElement("canvas");
+        c.width=im.naturalWidth||700;
+        c.height=im.naturalHeight||400;
+        const ctx=c.getContext("2d");
+        ctx.fillStyle="#ffffff";
+        ctx.fillRect(0,0,c.width,c.height);
+        ctx.drawImage(im,0,0,c.width,c.height);
+        c.toBlob(blob=>{
+          if(blob)res(new File([blob],filename,{type:"image/jpeg"}));
+          else res(null);
+        },"image/jpeg",0.88);
+      }catch(e){res(null)}
+    };
+    im.onerror=()=>res(null);
+    im.src=src;
+  });
+}
+
+function downloadNewsPhoto(id){
+  const n=APP_STATE.news.find(x=>x.id===id);if(!n)return;
+  imgSrcToJpegFile(n.img,"mewar-janvani-"+id+".jpg").then(file=>{
+    if(!file){toast("फोटो डाउनलोड नहीं हो सकी");return}
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(file);
+    a.download=file.name;
+    a.click();
+    toast("✅ खबर की फोटो गैलरी में डाउनलोड हो गई!");
+  });
+}
+
+/* Clean Single URL (Removes any accidental duplicate URL) */
+function cleanSingleUrl(raw){
+  let u=(raw||"").trim();
+  const m=u.match(/https?:\/\/[^\s\]\)]+/i);
+  if(m){
+    u=m[0];
+    const secondHttp=u.indexOf("http",8);
+    if(secondHttp>0)u=u.slice(0,secondHttp);
+  }
+  return u.replace(/\/+$/,"");
+}
+
 function getBaseUrl(){
   if(location.protocol==="http:"||location.protocol==="https:"){
     return(location.origin+location.pathname).replace(/\/+$/,"");
   }
-  let u=(APP_STATE.cfg.url||"https://dlpaliwal19-123.github.io/Mewar-janvaani-news-").trim();
+  const u=cleanSingleUrl(APP_STATE.cfg.url||"https://dlpaliwal19-123.github.io/Mewar-janvaani-news-");
   if(!u)return"";
   return(/^https?:\/\//i.test(u)?u:"https://"+u).replace(/\/+$/,"");
 }
@@ -392,21 +442,42 @@ function copyTxt(t){
   document.execCommand("copy");ta.remove();
 }
 
-function shareApp(wa){
+async function shareApp(wa){
   const c=APP_STATE.cfg,b=getBaseUrl();
   const txt=`📰 *${c.name}*\n"${c.tag}"\n📍 ${c.loc} | Reg: ${c.reg}\n✍️ संपादक: ${c.rep}${b?"\n\n📲 ऐप खोलें:\n"+b:""}`;
+  try{
+    const logoFile=await imgSrcToJpegFile(c.logo||SVG_LOGO,"mewar-janvani-logo.jpg");
+    if(logoFile&&navigator.canShare&&navigator.canShare({files:[logoFile]})){
+      await navigator.share({files:[logoFile],title:c.name,text:txt});
+      return;
+    }
+  }catch(e){if(e&&e.name==="AbortError")return}
   if(wa||!navigator.share)waOpen(txt);
   else navigator.share({title:c.name,text:txt,url:b||undefined}).catch(()=>waOpen(txt));
 }
 
-function shareNews(id,mode){
+async function shareNews(id,mode){
   const n=APP_STATE.news.find(x=>x.id===id);if(!n)return;
   const u=getNewsUrl(id);
   const txt=`🔴 *${APP_STATE.cfg.name}*\n*${n.title}*\n📍 ${n.city}, ${n.dist} | 📅 ${n.date}\n✍️ रिपोर्टर: ${n.rep}\n\n${n.body.slice(0,220)}${u?"\n\n📲 पूरी खबर पढ़ें:\n"+u:""}`;
   if(mode==="copy"){
     if(!u){toast("पहले Contact या Admin में लाइव वेबसाइट URL दर्ज करें");return}
     copyTxt(u);toast("✅ छोटा डायरेक्ट लिंक कॉपी हो गया: "+u);
-  }else waOpen(txt);
+    return;
+  }
+  // Share actual news photo + caption + link together via Android Share Sheet (WhatsApp)
+  try{
+    const file=await imgSrcToJpegFile(n.img,"mewar-news-"+id+".jpg");
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:n.title,text:txt});
+      return;
+    }
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+  }
+  // Fallback if APK WebView blocks file sharing
+  toast("ℹ️ फोटो सहित शेयर करने हेतु Chrome में खोलें या 'फोटो सेव' दबाएं");
+  waOpen(txt);
 }
 
 function renderHeader(){
@@ -533,7 +604,7 @@ function renderWrite(){
       <div style="font-size:12px;font-weight:900">✅ खबर फोटो सहित परमानेंट ऑनलाइन प्रकाशित हो गई!</div>
       <div style="font-size:13.5px;font-weight:800;margin:4px 0">${last.title}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-        <button type="button" class="cbtn wa" onclick="shareNews('${last.id}','wa')">📲 WhatsApp शेयर</button>
+        <button type="button" class="cbtn wa" onclick="shareNews('${last.id}','wa')">📲 फोटो सहित WhatsApp शेयर</button>
         <button type="button" class="cbtn" onclick="shareNews('${last.id}','copy')">🔗 लिंक कॉपी</button>
         <button type="button" class="cbtn" onclick="openNews('${last.id}')">👁️ खबर खोलें</button>
       </div>
@@ -557,7 +628,7 @@ function renderWrite(){
     <button type="button" class="btn red" style="margin-bottom:8px" onclick="pubWrite('published')">🚀 सीधे प्रकाशित करें (Publish Now)</button>
     <div class="g2">
       <button type="button" class="btn drk" onclick="pubWrite('draft')">💾 Draft सेव करें</button>
-      <button type="button" class="btn grn" onclick="pubWrite('wa')">📲 सेव व WhatsApp शेयर</button>
+      <button type="button" class="btn grn" onclick="pubWrite('wa')">📲 फोटो सहित WhatsApp शेयर</button>
     </div>
   </div>`;
 }
@@ -623,22 +694,17 @@ function openNews(id){
     <div class="panel no-print" style="background:var(--muted);margin-top:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px">
         <strong style="font-size:12px">छोटा डायरेक्ट लिंक (?n=${n.id}):</strong>
-        <button type="button" class="cbtn" onclick="testLink('${n.id}')">🧪 लिंक टेस्ट करें</button>
+        <button type="button" class="cbtn" onclick="downloadNewsPhoto('${n.id}')">🖼️ फोटो सेव करें</button>
       </div>
       <div style="font-size:11.5px;margin-bottom:8px;word-break:break-all;color:var(--sub)">${u}</div>
       <div class="g2">
-        <button type="button" class="btn grn" onclick="shareNews('${n.id}','wa')">📲 WhatsApp शेयर</button>
+        <button type="button" class="btn grn" onclick="shareNews('${n.id}','wa')">📲 फोटो + खबर WhatsApp</button>
         <button type="button" class="btn drk" onclick="shareNews('${n.id}','copy')">🔗 छोटा लिंक कॉपी</button>
       </div>
     </div>`;
   document.getElementById("readerModal").classList.add("open");
 }
 
-function testLink(id){
-  closeModal("readerModal");
-  try{history.replaceState(null,"","?n="+encodeURIComponent(id))}catch(e){location.hash="n="+id}
-  setTimeout(()=>{checkDeepLink();toast("✅ डायरेक्ट लिंक (?n="+id+") सीधे खुल गया!")},120);
-}
 function chgFont(d){UI.font=Math.max(13,Math.min(24,UI.font+d));const el=document.getElementById("artBody");if(el)el.style.fontSize=UI.font+"px"}
 function closeModal(id){document.getElementById(id).classList.remove("open")}
 
@@ -715,7 +781,7 @@ function renderAdmin(){
     </div>`:""}
     ${UI.adminTab==="cfg"?`<div class="panel">
       <div class="fg"><label class="fl">ओरिजिनल लोगो अपलोड / बदलें</label><input type="file" accept="image/*" class="fi" onchange="uploadLogo(event)"></div>
-      <div class="fg"><label class="fl">होस्टेड ऐप URL (GitHub Pages लिंक)</label><input id="c-url" class="fi" value="${c.url}" placeholder="https://dlpaliwal19-123.github.io/Mewar-janvaani-news-"></div>
+      <div class="fg"><label class="fl">होस्टेड ऐप URL (GitHub Pages लिंक)</label><input id="c-url" class="fi" value="${cleanSingleUrl(c.url)}" placeholder="https://dlpaliwal19-123.github.io/Mewar-janvaani-news-"></div>
       <div class="fg"><label class="fl">रजिस्ट्रेशन संख्या</label><input id="c-reg" class="fi" value="${c.reg}"></div>
       <div class="fg"><label class="fl">मुख्य संपादक / रिपोर्टर</label><input id="c-rep" class="fi" value="${c.rep}"></div>
       <div class="fg"><label class="fl">Email ID (अंग्रेजी में)</label><input id="c-mail" class="fi" value="${c.email}"></div>
@@ -764,7 +830,7 @@ async function saveAdminNews(st){
 }
 
 async function saveCfg(){
-  APP_STATE.cfg.url=document.getElementById("c-url").value.trim();
+  APP_STATE.cfg.url=cleanSingleUrl(document.getElementById("c-url").value);
   APP_STATE.cfg.reg=document.getElementById("c-reg").value.trim();
   APP_STATE.cfg.rep=document.getElementById("c-rep").value.trim();
   APP_STATE.cfg.email=document.getElementById("c-mail").value.trim();
