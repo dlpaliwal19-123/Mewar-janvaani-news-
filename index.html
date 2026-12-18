@@ -3,87 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#8b0000">
+<meta name="theme-color" content="#b91c1c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:site_name" content="मेवाड़ जनवाणी न्यूज़">
 <meta property="og:title" content="मेवाड़ जनवाणी न्यूज़ - जनता की आवाज़, हर खबर आपके पास">
-<meta property="og:description" content="बेगू, रावतभाटा, चित्तौड़गढ़ व राजस्थान की हर बड़ी और विश्वसनीय खबर पढ़ें। संपादक: दुर्गालाल पालीवाल">
+<meta property="og:description" content="ताज़ा, सच्ची और विश्वसनीय खबरें पढ़ें।">
 <meta property="og:type" content="article">
 <title>मेवाड़ जनवाणी न्यूज़ - जनता की आवाज़, हर खबर आपके पास</title>
 <style>
-:root{--bg:#f4f2ed;--card:#ffffff;--muted:#f1f5f9;--txt:#111827;--sub:#374151;--dim:#6b7280;--bdr:#e5e7eb;--red:#d90429;--dk:#8b0000;--gold:#fbbf24}
-body.dark{--bg:#0b1120;--card:#131c31;--muted:#1e293b;--txt:#f8fafc;--sub:#cbd5e1;--dim:#94a3b8;--bdr:#27354f}
+:root{--bg:#f2f4f7;--card:#ffffff;--muted:#f1f5f9;--txt:#111827;--sub:#374151;--dim:#6b7280;--bdr:#e2e8f0;--red:#dc2626;--dk:#8b0000;--gold:#fbbf24;--nav:#0f172a}
+body.dark{--bg:#0b1120;--card:#131c31;--muted:#1e293b;--txt:#f8fafc;--sub:#cbd5e1;--dim:#94a3b8;--bdr:#27354f;--nav:#070b14}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans Devanagari","Mangal","Segoe UI",sans-serif;background:var(--bg);color:var(--txt);padding-bottom:86px;line-height:1.45}
+body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans Devanagari","Mangal","Segoe UI",sans-serif;background:var(--bg);color:var(--txt);padding-bottom:68px;line-height:1.45;overflow-x:hidden}
 .app{max-width:680px;margin:0 auto;min-height:100vh;background:var(--bg);border-left:1px solid var(--bdr);border-right:1px solid var(--bdr)}
-.hdr{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#2b0303 0%,#8b0000 55%,#b91c1c 100%);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28)}
-.strip{background:rgba(0,0,0,.42);padding:5px 10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#fde68a;gap:6px}
-.dot{width:7px;height:7px;border-radius:50%;background:#ef4444;display:inline-block;animation:pls 1.3s infinite}
-@keyframes pls{50%{opacity:.3;transform:scale(1.3)}}
-.mbtn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer}
-.mbtn.r{background:#d90429;border-color:#fca5a5}
-.brand{padding:9px 10px;display:flex;align-items:center;gap:9px}
-.lbox{position:relative;width:64px;height:64px;flex-shrink:0}
-.lcirc{width:64px;height:64px;border-radius:50%;background:#fff;border:2.5px solid #fbbf24;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.lcirc img{width:100%;height:100%;object-fit:cover;display:block}
-.lcam{position:absolute;bottom:-2px;right:-2px;width:24px;height:24px;border-radius:50%;background:#fbbf24;color:#111;border:2px solid #fff;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:40;background:#111827;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.32)}
+.strip{background:linear-gradient(90deg,#7f1d1d,#991b1b);padding:5px 10px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#fef08a;gap:6px;white-space:nowrap;overflow:hidden}
+.strip-left{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dot{width:7px;height:7px;border-radius:50%;background:#ef4444;display:inline-block;flex-shrink:0;animation:pls 1.3s infinite}
+@keyframes pls{50%{opacity:.25;transform:scale(1.3)}}
+.sync-pill{background:rgba(0,0,0,.35);padding:1px 6px;border-radius:99px;font-size:9.5px;color:#fff;flex-shrink:0}
+.strip-btns{display:flex;gap:5px;flex-shrink:0}
+.mbtn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:3px 8px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mbtn.r{background:#dc2626;border-color:#fca5a5}
+
+.brand{padding:8px 10px;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)}
+.sq-logo-wrap{position:relative;flex-shrink:0;width:118px}
+.sq-logo{width:118px;border-radius:9px;overflow:hidden;border:2px solid #fbbf24;background:linear-gradient(180deg,#dc2626 0%,#b91c1c 72%,#7f1d1d 100%);box-shadow:0 3px 10px rgba(0,0,0,.45);cursor:pointer;display:block}
+.sq-logo-top{padding:4px 5px 3px;text-align:center;line-height:1.08;background:radial-gradient(circle at 20% 10%,rgba(251,191,36,.45),transparent 58%)}
+.sq-logo-main{font-size:17.5px;font-weight:900;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.45);letter-spacing:-.2px}
+.sq-logo-sub{font-size:10.5px;font-weight:900;color:#fef08a;margin-top:1px}
+.sq-logo-bot{background:#fbbf24;color:#111827;font-size:7.6px;font-weight:900;text-align:center;padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq-logo img{width:100%;height:56px;object-fit:cover;display:block}
+.lcam{position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:#fbbf24;color:#111;border:2px solid #fff;font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+
 .binfo{flex:1;min-width:0;cursor:pointer}
-.btitle{font-size:19.5px;font-weight:900;line-height:1.15;letter-spacing:-.2px}
-.btag{font-size:11px;font-weight:700;color:#fbbf24;margin-top:1px}
-.bloc{font-size:10.5px;color:#f3f4f6}
-.reg{display:inline-flex;align-items:center;gap:4px;margin-top:3px;background:rgba(0,0,0,.45);border:1px solid rgba(251,191,36,.55);padding:1px 8px;border-radius:5px;font-size:10px;color:#fef3c7}
+.bloc{font-size:11px;color:#e2e8f0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reg{display:inline-flex;align-items:center;gap:4px;margin-top:4px;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.5);padding:2px 7px;border-radius:5px;font-size:10px;color:#fef3c7;white-space:nowrap}
 .hicons{display:flex;gap:5px;flex-shrink:0}
-.icbtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.icbtn.wa{background:#16a34a}.icbtn.ad{background:#d90429}
-.cats{background:var(--bg);padding:7px 9px;display:flex;gap:7px;overflow-x:auto;border-bottom:1px solid var(--bdr);scrollbar-width:none}
+.icbtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.icbtn.ad{background:#dc2626}
+
+/* Categories */
+.cats{background:var(--card);padding:7px 9px;display:flex;gap:7px;overflow-x:auto;border-bottom:1px solid var(--bdr);scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.pill{padding:5px 14px;border-radius:99px;border:1px solid var(--bdr);background:var(--card);color:var(--txt);font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
-.pill.act{background:#d90429;color:#fff;border-color:#d90429}
-.brk{background:var(--card);padding:6px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--bdr)}
-.btag2{background:#d90429;color:#fff;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:5px;flex-shrink:0}
-.btick{flex:1;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:700;cursor:pointer}
-.marq{display:inline-block;padding-left:100%;animation:scr 22s linear infinite}
-@keyframes scr{to{transform:translateX(-100%)}}
+.pill{padding:5px 13px;border-radius:99px;border:1px solid var(--bdr);background:var(--bg);color:var(--txt);font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+.pill.act{background:#dc2626;color:#fff;border-color:#dc2626}
+
+/* TOP Continuous Breaking News Ticker */
+.brk-top{background:#0f172a;color:#fff;display:flex;align-items:center;border-bottom:2px solid #fbbf24;height:32px;overflow:hidden}
+.brk-label{background:#dc2626;color:#fff;font-size:10.5px;font-weight:900;padding:0 10px;height:100%;display:flex;align-items:center;gap:4px;flex-shrink:0;z-index:2;box-shadow:3px 0 8px rgba(0,0,0,.4)}
+.brk-track{flex:1;overflow:hidden;position:relative;height:100%;display:flex;align-items:center;cursor:pointer}
+.brk-move{display:inline-flex;white-space:nowrap;will-change:transform;animation:tickerLoop 30s linear infinite}
+.brk-track:hover .brk-move{animation-play-state:paused}
+.brk-item{font-size:12.5px;font-weight:700;padding:0 26px;color:#fef08a}
+.brk-item::before{content:"● ";color:#ef4444}
+@keyframes tickerLoop{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Auto-Rotating Live Slider */
+.slider-wrap{position:relative;border-radius:14px;overflow:hidden;margin-bottom:13px;background:#0f172a;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;aspect-ratio:16/9}
+.slider-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s}
+.slider-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 8%,rgba(0,0,0,.35) 55%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:12px 13px;color:#fff}
+.live-pill{position:absolute;top:9px;left:9px;background:#dc2626;color:#fff;font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px;display:flex;align-items:center;gap:4px;z-index:3}
+.slider-dots{position:absolute;top:11px;right:10px;display:flex;gap:4px;z-index:3}
+.s-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}
+.s-dot.act{background:#fbbf24;width:18px;border-radius:99px}
+.slider-title{font-size:17px;font-weight:900;line-height:1.28;margin-bottom:4px;padding-right:64px}
+.slider-meta{font-size:11px;color:#e2e8f0;display:flex;gap:10px;align-items:center}
+
+/* News Cards & Watermark */
 .main{padding:11px}
-.hero{position:relative;border-radius:16px;overflow:hidden;background:#111;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.16)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88}
-.hov{position:relative;z-index:2;background:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,.58) 60%,transparent);padding:52px 14px 14px;color:#fff}
-.badge{display:inline-block;background:#d90429;color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:5px;margin-bottom:6px}
-.htitle{font-size:20px;font-weight:900;line-height:1.25;margin-bottom:6px}
-.hmeta{font-size:11.5px;color:#e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
-.sech{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px}
-.sect{font-size:17px;font-weight:900;display:flex;align-items:center;gap:6px}
-.sect::before{content:"";width:9px;height:9px;border-radius:50%;background:#d90429;box-shadow:0 0 0 3px rgba(217,4,41,.2)}
-.hrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.hrow::-webkit-scrollbar{display:none}
-.tcard{min-width:265px;max-width:280px;background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:10px;display:flex;gap:9px;align-items:center;cursor:pointer;flex-shrink:0}
-.tcard img{width:74px;height:74px;border-radius:10px;object-fit:cover;flex-shrink:0}
-.ncard{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:10px;margin-bottom:9px;display:flex;gap:10px;align-items:flex-start}
-.ncard img{width:94px;height:78px;border-radius:10px;object-fit:cover;cursor:pointer}
-.cbtn{border:1px solid var(--bdr);background:var(--muted);color:var(--txt);border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer}
-.cbtn.wa{background:#dcfce7;color:#15803d;border-color:#86efac}
-.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:680px;background:var(--card);border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:6px 2px 8px;z-index:45;box-shadow:0 -3px 12px rgba(0,0,0,.07)}
-.bbtn{background:none;border:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;cursor:pointer}
-.bbtn.act{color:#d90429}
-.scirc{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#d90429,#8b0000);color:#fff;border:3px solid var(--card);display:flex;align-items:center;justify-content:center;margin-top:-24px;box-shadow:0 4px 14px rgba(217,4,41,.45);cursor:pointer}
-.panel{background:var(--card);border:1px solid var(--bdr);border-radius:15px;padding:14px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;margin-bottom:13px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0f172a;overflow:hidden;cursor:pointer}
+.media-box img{width:100%;height:100%;object-fit:cover;display:block}
+.wm-badge{position:absolute;bottom:8px;right:8px;width:66px;border-radius:5px;overflow:hidden;border:1.5px solid #fbbf24;background:rgba(185,28,28,.92);box-shadow:0 2px 8px rgba(0,0,0,.55);pointer-events:none;z-index:3}
+.wm-badge-t{color:#fff;font-size:10.5px;font-weight:900;text-align:center;line-height:1.1;padding:2px 2px 1px}
+.wm-badge-b{background:#fbbf24;color:#111;font-size:6.5px;font-weight:900;text-align:center;padding:1px}
+.vid-badge{position:absolute;top:8px;left:8px;background:rgba(220,38,38,.95);color:#fff;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:99px;display:flex;align-items:center;gap:4px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.trend-rank{position:absolute;top:8px;right:8px;background:linear-gradient(135deg,#f59e0b,#dc2626);color:#fff;font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+
+.card-body{padding:11px 12px}
+.meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);margin-bottom:6px}
+.cat-tag{background:#dc2626;color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:4px}
+.views-tag{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--sub)}
+.card-title{font-size:17px;font-weight:900;line-height:1.32;color:var(--txt);cursor:pointer;margin-bottom:6px}
+.card-sub{font-size:12.5px;color:var(--sub);margin-bottom:8px;line-height:1.4}
+
+.share-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:8px;border-top:1px solid var(--bdr)}
+.share-icons{display:flex;align-items:center;gap:7px}
+.s-ico{width:31px;height:31px;border-radius:50%;border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.s-ico.wa{background:#16a34a}.s-ico.fb{background:#1877f2}.s-ico.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.s-ico.cp{background:#475569}
+.save-btn{background:var(--muted);border:1px solid var(--bdr);color:var(--txt);border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:4px}
+.save-btn.saved{background:#fef3c7;color:#92400e;border-color:#fbbf24}
+
+.sech{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px}
+.sect{font-size:16.5px;font-weight:900;display:flex;align-items:center;gap:6px}
+.sect::before{content:"";width:8px;height:8px;border-radius:50%;background:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.2)}
+
+/* Dark Professional Footer (Chittorgarh News + Brahamani Ki Dhara style) */
+.site-footer{background:#0b0f19;color:#e5e7eb;padding:22px 16px 26px;margin-top:16px;border-top:3px solid #dc2626}
+.ft-head{font-size:16px;font-weight:900;color:#fff;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.ft-line{width:34px;height:3px;background:#dc2626;border-radius:99px;margin-bottom:12px}
+.ft-links{display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+.ft-link{color:#cbd5e1;font-size:14px;font-weight:600;background:none;border:none;text-align:left;cursor:pointer;padding:2px 0;display:flex;align-items:center;gap:7px}
+.ft-link::before{content:"•";color:#dc2626;font-weight:900}
+.ft-contact{font-size:13.5px;color:#cbd5e1;line-height:1.8;margin-bottom:20px}
+.ft-brand-box{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #1e293b;margin-bottom:14px}
+.ft-sq{width:84px;border-radius:7px;overflow:hidden;border:1.5px solid #fbbf24;background:linear-gradient(180deg,#dc2626,#991b1b);flex-shrink:0}
+.ft-sq img{width:100%;height:48px;object-fit:cover;display:block}
+.ft-copy{text-align:center;font-size:12px;color:#94a3b8;padding-top:12px;border-top:1px solid #1e293b}
+
+/* Floating Audio Button (खबर को सुनें) */
+.listen-fab{position:fixed;bottom:70px;right:12px;z-index:44;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;border:1.5px solid #fbbf24;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:900;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
+.listen-fab.playing{background:#16a34a;border-color:#bbf7d0}
+
+/* Bottom Navigation */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:680px;height:58px;background:var(--card);border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;z-index:45;box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+.bbtn{background:none;border:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:800;cursor:pointer}
+.bbtn.act{color:#dc2626}
+.scirc{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;border:3px solid var(--card);display:flex;align-items:center;justify-content:center;margin-top:-20px;box-shadow:0 4px 14px rgba(220,38,38,.45);cursor:pointer}
+
+/* Forms & Modals */
+.panel{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:13px;margin-bottom:12px}
 .fg{margin-bottom:10px}
 .fl{display:block;font-size:11.5px;font-weight:800;color:var(--sub);margin-bottom:4px}
 .fi,.fs,.ft{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid var(--bdr);background:var(--bg);color:var(--txt);font-family:inherit;font-size:13.5px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .stat{background:var(--muted);border:1px solid var(--bdr);border-radius:10px;padding:8px 4px;text-align:center}
-.btn{width:100%;border:none;border-radius:11px;padding:11px;font-size:13.5px;font-weight:800;color:#fff;cursor:pointer}
-.btn.red{background:linear-gradient(135deg,#d90429,#8b0000)}.btn.grn{background:#16a34a}.btn.drk{background:#1f2937}.btn.blu{background:#1d4ed8}
-.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);display:none;overflow-y:auto}
+.btn{width:100%;border:none;border-radius:10px;padding:11px;font-size:13px;font-weight:800;color:#fff;cursor:pointer}
+.btn.red{background:linear-gradient(135deg,#dc2626,#8b0000)}.btn.grn{background:#16a34a}.btn.drk{background:#1f2937}.btn.blu{background:#1d4ed8}.btn.fb{background:#1877f2}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.8);display:none;overflow-y:auto}
 .modal.open{display:block}
 .sheet{max-width:680px;margin:0 auto;min-height:100vh;background:var(--card);color:var(--txt)}
 .mtop{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--bdr);padding:9px 12px;display:flex;justify-content:space-between;align-items:center}
+.cbtn{border:1px solid var(--bdr);background:var(--muted);color:var(--txt);border-radius:7px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer}
 .toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99;background:#111827;color:#fff;padding:9px 16px;border-radius:10px;font-size:12.5px;font-weight:700;border-left:4px solid #22c55e;display:none;max-width:92%;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .toast.show{display:block}
 .hide{display:none!important}
-@media print{.hdr,.bnav,.mtop,.no-print{display:none!important}.modal{position:static;background:#fff}.sheet{max-width:100%}}
+.vid-frame{width:100%;aspect-ratio:16/9;border:none;border-radius:12px;background:#000;margin-bottom:12px}
+@media print{.hdr,.bnav,.listen-fab,.mtop,.no-print,.site-footer{display:none!important}.modal{position:static;background:#fff}.sheet{max-width:100%}}
 </style>
 </head>
 <body>
@@ -91,29 +152,24 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans Devanagari","Mangal
 <div class="app">
   <header class="hdr">
     <div class="strip">
-      <div style="display:flex;align-items:center;gap:5px"><span class="dot"></span> <span id="ist">मेवाड़ जनवाणी न्यूज़ • लाइव</span> <span id="syncTag" style="background:rgba(255,255,255,.15);padding:1px 6px;border-radius:4px;font-size:10px">☁️</span></div>
-      <div style="display:flex;gap:5px">
-        <button type="button" class="mbtn" onclick="toggleDark()" id="tbtn">🌙 मोड</button>
-        <button type="button" class="mbtn r" onclick="shareApp(0)">📤 Share App</button>
+      <div class="strip-left"><span class="dot"></span> <span id="ist">लाइव</span> <span id="syncTag" class="sync-pill">☁️</span></div>
+      <div class="strip-btns">
+        <button type="button" class="mbtn" onclick="toggleDark()" id="tbtn">🌙</button>
+        <button type="button" class="mbtn r" onclick="shareApp()">📤 Share</button>
       </div>
     </div>
     <div class="brand">
-      <div class="lbox">
-        <div class="lcirc" onclick="goHome()"><img id="logoImg" alt="मेवाड़ जनवाणी न्यूज़ लोगो"></div>
-        <label class="lcam" title="ओरिजिनल लोगो अपलोड करें">📷<input type="file" accept="image/*" style="display:none" onchange="uploadLogo(event)"></label>
+      <div class="sq-logo-wrap">
+        <div class="sq-logo" id="logoBox" onclick="goHome()"></div>
+        <label class="lcam" title="अपना लोगो अपलोड करें">📷<input type="file" accept="image/*" style="display:none" onchange="uploadLogo(event)"></label>
       </div>
       <div class="binfo" onclick="goHome()">
-        <div class="btitle" id="bName">मेवाड़ जनवाणी न्यूज़</div>
-        <div class="btag" id="bTag">जनता की आवाज़, हर खबर आपके पास।</div>
         <div class="bloc" id="bLoc">बेगू | जिला चित्तौड़गढ़ | राजस्थान</div>
-        <div class="reg" onclick="event.stopPropagation();editReg()">रजिस्ट्रेशन: <strong id="bReg">RJ-10-0084486</strong> ✏️</div>
+        <div class="reg" onclick="event.stopPropagation();editReg()">Reg: <strong id="bReg">RJ-10-0084486</strong> ✏️</div>
       </div>
       <div class="hicons">
         <button type="button" class="icbtn" title="खोजें" onclick="goView('search')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </button>
-        <button type="button" class="icbtn wa" title="WhatsApp पर शेयर करें" onclick="shareApp(1)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         </button>
         <button type="button" class="icbtn ad" title="एडमिन पैनल" onclick="openAdmin()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -121,54 +177,100 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans Devanagari","Mangal
       </div>
     </div>
     <nav class="cats" id="catBar"></nav>
-    <div class="brk">
-      <span class="btag2">● BREAKING</span>
-      <div class="btick" onclick="openBreaking()"><div class="marq" id="brkMarq">मेवाड़ जनवाणी न्यूज़ में स्वागत है...</div></div>
+    <!-- Continuous TOP Breaking News Ticker -->
+    <div class="brk-top" onclick="openBreaking()">
+      <div class="brk-label">● BREAKING</div>
+      <div class="brk-track"><div class="brk-move" id="brkMove"></div></div>
     </div>
   </header>
 
   <main class="main" id="mainView"></main>
 
+  <!-- Professional Dark Footer (Chittorgarh News + Brahamani Ki Dhara style) -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="ft-head">Company &amp; Useful Links</div>
+    <div class="ft-line"></div>
+    <div class="ft-links">
+      <button type="button" class="ft-link" onclick="openInfo('about')">About Us</button>
+      <button type="button" class="ft-link" onclick="goView('menu')">Contact Us</button>
+      <button type="button" class="ft-link" onclick="openInfo('disclaimer')">Disclaimer</button>
+      <button type="button" class="ft-link" onclick="openInfo('privacy')">Privacy Policy</button>
+      <button type="button" class="ft-link" onclick="openInfo('terms')">Terms &amp; Conditions</button>
+      <button type="button" class="ft-link" onclick="openInfo('team')">Our Team</button>
+      <button type="button" class="ft-link" onclick="openInfo('career')">Career</button>
+    </div>
+
+    <div class="ft-head">Contact</div>
+    <div class="ft-line"></div>
+    <div class="ft-contact" id="ftContact"></div>
+
+    <div class="ft-brand-box">
+      <div class="ft-sq" id="ftLogoBox"></div>
+      <div>
+        <div style="font-size:17px;font-weight:900;color:#fff" id="ftName">मेवाड़ जनवाणी न्यूज़</div>
+        <div style="font-size:12px;color:#fbbf24;font-weight:700" id="ftTag">जनता की आवाज़, हर खबर आपके पास</div>
+      </div>
+    </div>
+
+    <div class="ft-copy">© 2026 <span id="ftCopyName">मेवाड़ जनवाणी न्यूज़</span>. All Rights Reserved.</div>
+  </footer>
+
+  <!-- Floating Audio Button (खबर को सुनें) -->
+  <button type="button" class="listen-fab" id="listenBtn" onclick="toggleSpeak()">🔊 खबर को सुनें</button>
+
+  <!-- Bottom Navigation -->
   <nav class="bnav">
     <button type="button" class="bbtn act" id="nb-home" onclick="goView('home')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span>Home</span>
+      <span>HOME</span>
     </button>
-    <button type="button" class="bbtn" id="nb-sections" onclick="goView('sections')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-      <span>Sections</span>
+    <button type="button" class="bbtn" id="nb-trending" onclick="goView('trending')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      <span>TRENDING</span>
     </button>
     <div style="display:flex;flex-direction:column;align-items:center">
       <button type="button" class="scirc" onclick="goView('search')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       </button>
-      <span style="font-size:10.5px;font-weight:700;margin-top:2px;color:var(--dim)">Search</span>
     </div>
     <button type="button" class="bbtn" id="nb-write" onclick="goView('write')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#d90429" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-      <span style="color:#d90429;font-weight:900">+ न्यूज़</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <span style="color:#dc2626">+ न्यूज़</span>
     </button>
-    <button type="button" class="bbtn" id="nb-contact" onclick="goView('contact')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>Contact</span>
+    <button type="button" class="bbtn" id="nb-menu" onclick="goView('menu')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>MENU</span>
     </button>
   </nav>
 </div>
 
+<!-- Reader Modal -->
 <div id="readerModal" class="modal">
   <div class="sheet">
     <div class="mtop">
-      <button type="button" class="cbtn" onclick="closeModal('readerModal')">← वापस जाएं</button>
+      <button type="button" class="cbtn" onclick="stopSpeak();closeModal('readerModal')">← वापस जाएं</button>
       <div style="display:flex;gap:5px">
+        <button type="button" class="cbtn" onclick="speakArticle()">🔊 सुनें</button>
         <button type="button" class="cbtn" onclick="chgFont(-2)">A-</button>
         <button type="button" class="cbtn" onclick="chgFont(2)">A+</button>
-        <button type="button" class="cbtn" onclick="window.print()">🖨️ Print</button>
       </div>
     </div>
     <div id="readerBody" style="padding:14px"></div>
   </div>
 </div>
 
+<!-- Info Pages Modal (About, Privacy, Terms, etc.) -->
+<div id="infoModal" class="modal">
+  <div class="sheet">
+    <div class="mtop" style="background:#0f172a;color:#fff">
+      <strong id="infoTitle">जानकारी</strong>
+      <button type="button" class="mbtn" onclick="closeModal('infoModal')">✕ बंद करें</button>
+    </div>
+    <div id="infoBody" style="padding:16px;font-size:14.5px;line-height:1.75"></div>
+  </div>
+</div>
+
+<!-- Admin Modal -->
 <div id="adminModal" class="modal">
   <div class="sheet">
     <div class="mtop" style="background:#8b0000;color:#fff">
@@ -188,48 +290,48 @@ const FIREBASE_ENDPOINTS=[
 ];
 let ACTIVE_FB_URL=FIREBASE_ENDPOINTS[0];
 
-const SVG_LOGO="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260"><circle cx="130" cy="130" r="124" fill="#ffffff" stroke="#d90429" stroke-width="8"/><circle cx="130" cy="130" r="114" fill="none" stroke="#1e3a8a" stroke-width="3.5"/><path d="M78 82 L96 52 L114 64 L130 38 L146 64 L164 52 L182 82 Z" fill="#92400e"/><rect x="129" y="14" width="2.5" height="24" fill="#111"/><rect x="131.5" y="14" width="22" height="5" fill="#f97316"/><rect x="131.5" y="19" width="22" height="5" fill="#ffffff"/><rect x="131.5" y="24" width="22" height="5" fill="#16a34a"/><rect x="56" y="90" width="148" height="40" rx="9" fill="#d90429"/><text x="130" y="120" font-family="sans-serif" font-size="31" font-weight="900" fill="#ffffff" text-anchor="middle">मेवाड़</text><rect x="46" y="134" width="168" height="40" rx="9" fill="#1e3a8a"/><text x="130" y="164" font-family="sans-serif" font-size="29" font-weight="900" fill="#ffffff" text-anchor="middle">जनवाणी</text><rect x="142" y="176" width="72" height="25" rx="7" fill="#d90429"/><text x="178" y="194" font-family="sans-serif" font-size="17" font-weight="900" fill="#ffffff" text-anchor="middle">न्यूज़</text><g transform="rotate(-24 58 182)"><rect x="48" y="162" width="16" height="42" rx="6" fill="#111827"/><circle cx="56" cy="156" r="13" fill="#374151"/><rect x="40" y="174" width="32" height="14" rx="3" fill="#d90429"/><text x="56" y="184" font-family="sans-serif" font-size="8" font-weight="900" fill="#fff" text-anchor="middle">NEWS</text></g><text x="130" y="218" font-family="sans-serif" font-size="11" font-weight="800" fill="#111827" text-anchor="middle">जनता की आवाज़, हर खबर आपके पास</text><text x="130" y="234" font-family="sans-serif" font-size="10" font-weight="700" fill="#1e3a8a" text-anchor="middle">बेगू • चित्तौड़गढ़ • राजस्थान</text></svg>');
-
 function mkBanner(c1,c2,t1,t2){
-  return"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="700" height="380" fill="url(#g)"/><rect x="34" y="34" width="210" height="34" rx="7" fill="#fbbf24"/><text x="139" y="57" font-family="sans-serif" font-size="16" font-weight="900" fill="#111" text-anchor="middle">${t1}</text><text x="350" y="185" font-family="sans-serif" font-size="35" font-weight="900" fill="#fff" text-anchor="middle">${t2}</text><text x="350" y="232" font-family="sans-serif" font-size="18" font-weight="700" fill="#fde68a" text-anchor="middle">मेवाड़ जनवाणी न्यूज़ • बेगू | जिला चित्तौड़गढ़</text></svg>`);
+  return"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><rect x="36" y="36" width="220" height="40" rx="8" fill="#fbbf24"/><text x="146" y="63" font-family="sans-serif" font-size="19" font-weight="900" fill="#111" text-anchor="middle">${t1}</text><text x="400" y="218" font-family="sans-serif" font-size="40" font-weight="900" fill="#fff" text-anchor="middle">${t2}</text><text x="400" y="268" font-family="sans-serif" font-size="20" font-weight="700" fill="#fde68a" text-anchor="middle">मेवाड़ जनवाणी न्यूज़ • जनता की आवाज़</text></svg>`);
 }
 
 let APP_STATE={
   cfg:{
     name:"मेवाड़ जनवाणी न्यूज़",
-    tag:"जनता की आवाज़, हर खबर आपके पास।",
+    tag:"जनता की आवाज़, हर खबर आपके पास",
     loc:"बेगू | जिला चित्तौड़गढ़ | राजस्थान",
     hq:"बेगू, जिला चित्तौड़गढ़, राजस्थान",
     reg:"RJ-10-0084486",
-    rep:"दुर्गालाल पालीवाल",
-    email:"MewarJanvaniNews.gmail.com",
-    insta:"Mewar janvani news",
+    rep:"मेवाड़ जनवाणी ब्यूरो",
+    email:"MewarJanvaniNews@gmail.com",
+    insta:"mewarjanvaninews",
     yt:"@MewarJanvaniNews",
+    fb:"mewarjanvaninews",
     phone:"7737976225",
     url:"https://dlpaliwal19-123.github.io/Mewar-janvaani-news-",
-    logo:SVG_LOGO,
+    logo:"",
     pass:"admin123"
   },
   cats:["Home","बेगू","रावतभाटा","चित्तौड़गढ़","मेवाड़","राजस्थान","देश","विदेश","राजनीति","क्राइम","शिक्षा","धर्म","खेल","वीडियो"],
   brk:[
-    "बेगू व चित्तौड़गढ़ की हर बड़ी और विश्वसनीय खबर अब मेवाड़ जनवाणी न्यूज़ पर लाइव",
-    "रावतभाटा राणा प्रताप सागर बांध में पानी की आवक जारी, मौसम हुआ सुहावना"
+    "मेवाड़ जनवाणी न्यूज़ पर हर ताज़ा और विश्वसनीय खबर सबसे पहले",
+    "बेगू, रावतभाटा व चित्तौड़गढ़ की लाइव अपडेट्स"
   ],
   news:[
-    {id:"101",title:"मेवाड़ की हर खबर अब आपके अपने न्यूज़ ऐप पर: बेगू से हुई डिजिटल शुरुआत",sub:"जनता की आवाज़, हर खबर आपके पास के संकल्प के साथ पोर्टल समर्पित",cat:"मेवाड़",city:"बेगू",dist:"चित्तौड़गढ़",rep:"दुर्गालाल पालीवाल",date:"16 दिसंबर 2026",body:"बेगू (चित्तौड़गढ़)। मेवाड़ अंचल की जनसमस्याओं, विकास कार्यों और ताज़ा घटनाक्रम को आमजन तक तुरंत पहुंचाने के उद्देश्य से मेवाड़ जनवाणी न्यूज़ डिजिटल पोर्टल का शुभारंभ किया गया है।\n\nसंपादक दुर्गालाल पालीवाल ने बताया कि बेगू, रावतभाटा, चित्तौड़गढ़ सहित पूरे राजस्थान की सच्ची और निष्पक्ष खबरें अब पाठकों को मोबाइल पर उपलब्ध रहेंगी।",img:mkBanner("#7f1d1d","#d90429","मेवाड़ विशेष","मेवाड़ की हर बड़ी खबर"),hero:true,isBrk:true,st:"published"},
-    {id:"102",title:"बेगू नगर पालिका क्षेत्र में सड़क नवीनीकरण और स्वच्छता अभियान ने पकड़ी रफ्तार",sub:"मुख्य बाजार व चौराहों पर नई एलईडी लाइटें और जल निकासी व्यवस्था सुदृढ़",cat:"बेगू",city:"बेगू",dist:"चित्तौड़गढ़",rep:"दुर्गालाल पालीवाल",date:"16 दिसंबर 2026",body:"बेगू। कस्बे के प्रमुख मार्गों और वार्डों में नगर पालिका प्रशासन द्वारा विशेष स्वच्छता व सड़क मरम्मत अभियान चलाया जा रहा है। स्थानीय व्यापारियों व नागरिकों ने इस पहल का स्वागत किया है।",img:mkBanner("#1e3a8a","#2563eb","बेगू समाचार","बेगू विकास एवं स्वच्छता"),hero:false,isBrk:false,st:"published"},
-    {id:"103",title:"रावतभाटा में चंबल के बांधों का मनोरम दृश्य: राणा प्रताप सागर बांध देखने उमड़े पर्यटक",sub:"सुहावने मौसम के बीच चंबल घाटी में बढ़ी चहल-पहल, सुरक्षा के पुख्ता इंतज़ाम",cat:"रावतभाटा",city:"रावतभाटा",dist:"चित्तौड़गढ़",rep:"दुर्गालाल पालीवाल",date:"16 दिसंबर 2026",body:"रावतभाटा। चंबल नदी पर स्थित राणा प्रताप सागर बांध और आसपास की पहाड़ियों में सुहावने मौसम के चलते पर्यटकों की आवाजाही बढ़ गई है। प्रशासन द्वारा सुरक्षा के आवश्यक निर्देश जारी किए गए हैं।",img:mkBanner("#065f46","#10b981","रावतभाटा न्यूज़","चंबल घाटी व बांध अपडेट"),hero:false,isBrk:true,st:"published"},
-    {id:"104",title:"चित्तौड़गढ़ दुर्ग पर विरासत संरक्षण कार्य तेज, श्रद्धालुओं व पर्यटकों के लिए विशेष सुविधाएं",sub:"विजय स्तंभ व प्रमुख दर्शनीय स्थलों पर पेयजल व यातायात व्यवस्था का विस्तार",cat:"चित्तौड़गढ़",city:"चित्तौड़गढ़",dist:"चित्तौड़गढ़",rep:"दुर्गालाल पालीवाल",date:"16 दिसंबर 2026",body:"चित्तौड़गढ़। ऐतिहासिक चित्तौड़गढ़ दुर्ग पर आने वाले देशी-विदेशी पर्यटकों की सुविधा के लिए प्रशासन ने यातायात, पार्किंग और पेयजल व्यवस्था को और बेहतर बनाया है।",img:mkBanner("#7c2d12","#ea580c","चित्तौड़गढ़","ऐतिहासिक दुर्ग विशेष"),hero:false,isBrk:false,st:"published"}
+    {id:"101",title:"मेवाड़ की हर खबर अब आपके अपने न्यूज़ ऐप पर: बेगू से हुई डिजिटल शुरुआत",sub:"जनता की आवाज़, हर खबर आपके पास के संकल्प के साथ पोर्टल समर्पित",cat:"मेवाड़",city:"बेगू",dist:"चित्तौड़गढ़",rep:"मेवाड़ जनवाणी ब्यूरो",date:"18 दिसंबर 2026",body:"मेवाड़ अंचल की जनसमस्याओं, विकास कार्यों और ताज़ा घटनाक्रम को आमजन तक तुरंत पहुंचाने के उद्देश्य से मेवाड़ जनवाणी न्यूज़ डिजिटल पोर्टल का शुभारंभ किया गया है।",img:mkBanner("#7f1d1d","#dc2626","मेवाड़ विशेष","मेवाड़ की हर बड़ी खबर"),video:"",views:184,hero:true,isBrk:true,st:"published"},
+    {id:"102",title:"बेगू नगर पालिका क्षेत्र में सड़क नवीनीकरण और स्वच्छता अभियान ने पकड़ी रफ्तार",sub:"मुख्य बाजार व चौराहों पर नई एलईडी लाइटें और जल निकासी व्यवस्था सुदृढ़",cat:"बेगू",city:"बेगू",dist:"चित्तौड़गढ़",rep:"मेवाड़ जनवाणी ब्यूरो",date:"18 दिसंबर 2026",body:"कस्बे के प्रमुख मार्गों और वार्डों में नगर पालिका प्रशासन द्वारा विशेष स्वच्छता व सड़क मरम्मत अभियान चलाया जा रहा है। स्थानीय नागरिकों ने इस पहल का स्वागत किया है।",img:mkBanner("#1e3a8a","#2563eb","बेगू समाचार","बेगू विकास एवं स्वच्छता"),video:"",views:96,hero:false,isBrk:true,st:"published"},
+    {id:"103",title:"रावतभाटा में चंबल के बांधों का मनोरम दृश्य: राणा प्रताप सागर बांध देखने उमड़े पर्यटक",sub:"सुहावने मौसम के बीच चंबल घाटी में बढ़ी चहल-पहल, सुरक्षा के पुख्ता इंतज़ाम",cat:"रावतभाटा",city:"रावतभाटा",dist:"चित्तौड़गढ़",rep:"मेवाड़ जनवाणी ब्यूरो",date:"17 दिसंबर 2026",body:"चंबल नदी पर स्थित राणा प्रताप सागर बांध और आसपास की पहाड़ियों में सुहावने मौसम के चलते पर्यटकों की आवाजाही बढ़ गई है। प्रशासन द्वारा सुरक्षा के आवश्यक निर्देश जारी किए गए हैं।",img:mkBanner("#065f46","#10b981","रावतभाटा न्यूज़","चंबल घाटी व बांध अपडेट"),video:"",views:342,hero:false,isBrk:true,st:"published"}
   ],
   dark:false
 };
 
-let UI={cat:"Home",view:"home",font:16,adminAuth:false,adminTab:"news",editId:null,qPhoto:"",aPhoto:"",lastId:null};
+let UI={cat:"Home",view:"home",font:16,adminAuth:false,adminTab:"news",editId:null,qPhoto:"",aPhoto:"",lastId:null,slideIdx:0,openArtId:null};
+let SAVED_IDS=[];
+try{SAVED_IDS=JSON.parse(localStorage.getItem("mj_saved_ids")||"[]")}catch(e){}
 
 function toast(m){
   const t=document.getElementById("toast");
   t.textContent=m;t.classList.add("show");
-  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),3600);
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),3400);
 }
 function setSyncTag(txt){const el=document.getElementById("syncTag");if(el)el.textContent=txt}
 
@@ -238,10 +340,63 @@ function istNow(){
   const M=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
   return{
     dStr:`${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`,
-    full:`${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()} • ${d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})} IST`
+    full:`${d.getDate()} ${M[d.getMonth()]} • ${d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})} IST`
   };
 }
 setInterval(()=>{const el=document.getElementById("ist");if(el)el.textContent=istNow().full},1000);
+
+/* Automatic Live News Slider (changes every 4.5s) */
+setInterval(()=>{
+  if(UI.view!=="home"||UI.cat!=="Home")return;
+  const top=APP_STATE.news.filter(n=>n.st==="published").slice(0,5);
+  if(top.length<2)return;
+  UI.slideIdx=(UI.slideIdx+1)%top.length;
+  updateSliderDom(top);
+},4500);
+
+function updateSliderDom(top){
+  const box=document.getElementById("liveSlider");if(!box)return;
+  const n=top[UI.slideIdx%top.length];if(!n)return;
+  box.setAttribute("onclick",`openNews('${n.id}')`);
+  const im=document.getElementById("slImg");if(im)im.src=n.img;
+  const tt=document.getElementById("slTitle");if(tt)tt.textContent=n.title;
+  const mt=document.getElementById("slMeta");if(mt)mt.innerHTML=`<span>📅 ${n.date}</span><span>👁️ ${parseInt(n.views)||0} views</span>`;
+  const ds=document.getElementById("slDots");if(ds)ds.innerHTML=top.map((_,i)=>`<span class="s-dot ${i===UI.slideIdx?'act':''}"></span>`).join("");
+}
+
+/* Text-to-Speech (खबर को सुनें) */
+let IS_SPEAKING=false;
+function setSpeakBtn(playing){
+  IS_SPEAKING=playing;
+  const b=document.getElementById("listenBtn");
+  if(b){b.textContent=playing?"⏹ रोकें":"🔊 खबर को सुनें";b.classList.toggle("playing",playing)}
+}
+function stopSpeak(){
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  setSpeakBtn(false);
+}
+function speakText(txt){
+  if(!("speechSynthesis" in window)){toast("आपके ब्राउज़र में वॉइस रीडर समर्थित नहीं है");return}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang="hi-IN";u.rate=0.95;
+  u.onend=()=>setSpeakBtn(false);
+  u.onerror=()=>setSpeakBtn(false);
+  setSpeakBtn(true);
+  window.speechSynthesis.speak(u);
+}
+function toggleSpeak(){
+  if(IS_SPEAKING){stopSpeak();return}
+  const latest=APP_STATE.news.filter(n=>n.st==="published").slice(0,5);
+  if(!latest.length){toast("सुनाने के लिए कोई खबर नहीं है");return}
+  const script="मेवाड़ जनवाणी न्यूज़ में आपका स्वागत है। ताज़ा खबरें: "+latest.map((n,i)=>`खबर ${i+1}: ${n.title}।`).join(" ");
+  speakText(script);
+}
+function speakArticle(){
+  const n=APP_STATE.news.find(x=>x.id===UI.openArtId);if(!n)return;
+  if(IS_SPEAKING){stopSpeak();return}
+  speakText(`${n.title}। ${n.body}`);
+}
 
 /* IndexedDB + LocalStorage + Firebase Cloud Sync */
 function idbOpen(){
@@ -253,103 +408,126 @@ function idbOpen(){
     req.onerror=e=>rej(e);
   });
 }
-async function idbSet(k,v){
-  try{const db=await idbOpen();const tx=db.transaction("store","readwrite");tx.objectStore("store").put(v,k)}catch(e){}
-}
+async function idbSet(k,v){try{const db=await idbOpen();db.transaction("store","readwrite").objectStore("store").put(v,k)}catch(e){}}
 async function idbGet(k){
   try{
     const db=await idbOpen();
     return new Promise(res=>{
-      const tx=db.transaction("store","readonly");
-      const r=tx.objectStore("store").get(k);
-      r.onsuccess=()=>res(r.result||null);
-      r.onerror=()=>res(null);
+      const r=db.transaction("store","readonly").objectStore("store").get(k);
+      r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null);
     });
   }catch(e){return null}
 }
 
 async function fbPutState(stateObj){
-  setSyncTag("☁️ सेव हो रहा है...");
-  const payload=JSON.stringify({
-    cfg:stateObj.cfg,
-    cats:stateObj.cats,
-    brk:stateObj.brk,
-    news:stateObj.news,
-    updatedAt:Date.now()
-  });
+  setSyncTag("☁️ Saving...");
+  const payload=JSON.stringify({cfg:stateObj.cfg,cats:stateObj.cats,brk:stateObj.brk,news:stateObj.news,updatedAt:Date.now()});
   for(const base of [ACTIVE_FB_URL,...FIREBASE_ENDPOINTS.filter(u=>u!==ACTIVE_FB_URL)]){
     try{
-      const res=await fetch(base+"/mj_state.json",{
-        method:"PUT",
-        headers:{"Content-Type":"application/json"},
-        body:payload
-      });
-      if(res.ok){
-        ACTIVE_FB_URL=base;
-        setSyncTag("☁️ Live");
-        return true;
-      }
+      const res=await fetch(base+"/mj_state.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:payload});
+      if(res.ok){ACTIVE_FB_URL=base;setSyncTag("☁️ Live");return true}
     }catch(e){}
   }
-  setSyncTag("⚠️ Offline");
-  return false;
+  setSyncTag("⚠️ Offline");return false;
 }
-
 async function fbGetState(){
   for(const base of [ACTIVE_FB_URL,...FIREBASE_ENDPOINTS.filter(u=>u!==ACTIVE_FB_URL)]){
     try{
       const res=await fetch(base+"/mj_state.json?t="+Date.now(),{cache:"no-store"});
-      if(res.ok){
-        ACTIVE_FB_URL=base;
-        const data=await res.json();
-        setSyncTag("☁️ Live");
-        return data;
-      }
+      if(res.ok){ACTIVE_FB_URL=base;setSyncTag("☁️ Live");return await res.json()}
     }catch(e){}
   }
-  setSyncTag("⚠️ Offline");
-  return null;
+  setSyncTag("⚠️ Offline");return null;
+}
+
+async function incViews(id){
+  const n=APP_STATE.news.find(x=>x.id===id);if(!n)return;
+  n.views=(parseInt(n.views)||0)+1;
+  idbSet("mj_state",APP_STATE);
+  try{localStorage.setItem("mj_news_v7",JSON.stringify(APP_STATE))}catch(e){}
+  const idx=APP_STATE.news.findIndex(x=>x.id===id);
+  if(idx>=0){
+    try{
+      await fetch(`${ACTIVE_FB_URL}/mj_state/news/${idx}/views.json`,{
+        method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(n.views)
+      });
+    }catch(e){}
+  }
 }
 
 async function saveState(){
   idbSet("mj_state",APP_STATE);
-  try{localStorage.setItem("mj_news_v5",JSON.stringify(APP_STATE))}catch(e){}
+  try{localStorage.setItem("mj_news_v7",JSON.stringify(APP_STATE))}catch(e){}
   const ok=await fbPutState(APP_STATE);
   if(!ok)toast("⚠️ इंटरनेट या Firebase Rules जांचें");
 }
 
-async function initData(){
-  try{
-    const emb=JSON.parse(document.getElementById("LOCKED_DATA").textContent);
-    if(emb&&emb.cfg)APP_STATE=Object.assign(APP_STATE,emb);
-  }catch(e){}
-  try{
-    const loc=JSON.parse(localStorage.getItem("mj_news_v5"));
-    if(loc&&loc.cfg)APP_STATE=Object.assign(APP_STATE,loc);
-  }catch(e){}
-  const idbVal=await idbGet("mj_state");
-  if(idbVal&&idbVal.cfg){
-    APP_STATE=Object.assign(APP_STATE,idbVal);
-    renderAll();
-  }
-  setSyncTag("☁️ लोड हो रहा है...");
+async function syncFromCloud(silent){
+  if(!silent)setSyncTag("☁️ Sync...");
   const cloud=await fbGetState();
   if(cloud&&cloud.news&&Array.isArray(cloud.news)){
+    const oldLen=APP_STATE.news.length;
     if(cloud.cfg)APP_STATE.cfg=Object.assign(APP_STATE.cfg,cloud.cfg);
     if(cloud.cats&&cloud.cats.length)APP_STATE.cats=cloud.cats;
     if(cloud.brk&&cloud.brk.length)APP_STATE.brk=cloud.brk;
-    APP_STATE.news=cloud.news;
+    APP_STATE.news=cloud.news.map(n=>({...n,views:parseInt(n.views)||0,video:n.video||""}));
     idbSet("mj_state",APP_STATE);
-    try{localStorage.setItem("mj_news_v5",JSON.stringify(APP_STATE))}catch(e){}
-    renderAll();
-    checkDeepLink();
-  }else if(cloud===null){
-    fbPutState(APP_STATE);
+    try{localStorage.setItem("mj_news_v7",JSON.stringify(APP_STATE))}catch(e){}
+    if(!document.getElementById("adminModal").classList.contains("open") && UI.view!=="write" && UI.view!=="search"){
+      renderAll();
+    }
+    if(silent && APP_STATE.news.length>oldLen)toast("🔴 नई ताज़ा खबर लाइव हो गई है!");
+    return true;
   }
+  return false;
 }
 
-/* Canvas Image Compression (~550px JPEG) */
-function compressImg(file,maxW,q){
+async function initData(){
+  try{const emb=JSON.parse(document.getElementById("LOCKED_DATA").textContent);if(emb&&emb.cfg)APP_STATE=Object.assign(APP_STATE,emb)}catch(e){}
+  try{const loc=JSON.parse(localStorage.getItem("mj_news_v7")||localStorage.getItem("mj_news_v6")||localStorage.getItem("mj_news_v5"));if(loc&&loc.cfg)APP_STATE=Object.assign(APP_STATE,loc)}catch(e){}
+  const idbVal=await idbGet("mj_state");
+  if(idbVal&&idbVal.cfg){APP_STATE=Object.assign(APP_STATE,idbVal);renderAll()}
+  const ok=await syncFromCloud(false);
+  if(ok)checkDeepLink();
+  else{fbPutState(APP_STATE)}
+}
+// Auto-refresh live cloud news every 30 seconds
+setInterval(()=>syncFromCloud(true),30000);
+
+/* YouTube / Video URL Embed Helper */
+function getVideoEmbed(url){
+  if(!url)return"";
+  const u=url.trim();
+  let m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if(m)return`<iframe class="vid-frame" src="https://www.youtube.com/embed/${m[1]}" allowfullscreen></iframe>`;
+  if(/\.(mp4|webm|ogg)(\?|$)/i.test(u)||u.startsWith("https://"))return`<video class="vid-frame" controls playsinline src="${u}"></video>`;
+  return"";
+}
+
+/* Watermark onto image canvas */
+function drawWatermarkOnCtx(ctx,w,h){
+  const bw=Math.max(82,Math.round(w*0.18));
+  const bh=Math.round(bw*0.58);
+  const pad=Math.max(10,Math.round(w*0.022));
+  const x=w-bw-pad,y=h-bh-pad;
+  ctx.save();
+  ctx.fillStyle="rgba(185,28,28,0.93)";
+  ctx.strokeStyle="#fbbf24";
+  ctx.lineWidth=Math.max(2,Math.round(bw*0.03));
+  ctx.beginPath();ctx.roundRect(x,y,bw,bh,6);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#fbbf24";
+  ctx.fillRect(x+1,y+bh-Math.round(bh*0.28),bw-2,Math.round(bh*0.27));
+  ctx.fillStyle="#ffffff";
+  ctx.font=`900 ${Math.round(bw*0.23)}px sans-serif`;
+  ctx.textAlign="center";
+  ctx.fillText("मेवाड़ जनवाणी",x+bw/2,y+Math.round(bh*0.42));
+  ctx.fillStyle="#111827";
+  ctx.font=`900 ${Math.round(bw*0.14)}px sans-serif`;
+  ctx.fillText("न्यूज़",x+bw/2,y+bh-Math.round(bh*0.08));
+  ctx.restore();
+}
+
+function compressImgWithWM(file,maxW,q,addWM){
   return new Promise(res=>{
     const r=new FileReader();
     r.onload=ev=>{
@@ -357,9 +535,10 @@ function compressImg(file,maxW,q){
       im.onload=()=>{
         const sc=Math.min(1,maxW/im.width);
         const c=document.createElement("canvas");
-        c.width=Math.round(im.width*sc);
-        c.height=Math.round(im.height*sc);
-        c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+        c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+        const ctx=c.getContext("2d");
+        ctx.drawImage(im,0,0,c.width,c.height);
+        if(addWM)drawWatermarkOnCtx(ctx,c.width,c.height);
         res(c.toDataURL("image/jpeg",q));
       };
       im.onerror=()=>res(ev.target.result);
@@ -370,7 +549,6 @@ function compressImg(file,maxW,q){
   });
 }
 
-/* Convert any image (DataURL or SVG) to JPEG File for WhatsApp Photo Sharing */
 function imgSrcToJpegFile(src,filename){
   return new Promise(res=>{
     const im=new Image();
@@ -378,16 +556,12 @@ function imgSrcToJpegFile(src,filename){
     im.onload=()=>{
       try{
         const c=document.createElement("canvas");
-        c.width=im.naturalWidth||700;
-        c.height=im.naturalHeight||400;
+        c.width=im.naturalWidth||800;c.height=im.naturalHeight||450;
         const ctx=c.getContext("2d");
-        ctx.fillStyle="#ffffff";
-        ctx.fillRect(0,0,c.width,c.height);
+        ctx.fillStyle="#ffffff";ctx.fillRect(0,0,c.width,c.height);
         ctx.drawImage(im,0,0,c.width,c.height);
-        c.toBlob(blob=>{
-          if(blob)res(new File([blob],filename,{type:"image/jpeg"}));
-          else res(null);
-        },"image/jpeg",0.88);
+        drawWatermarkOnCtx(ctx,c.width,c.height);
+        c.toBlob(blob=>{res(blob?new File([blob],filename,{type:"image/jpeg"}):null)},"image/jpeg",0.88);
       }catch(e){res(null)}
     };
     im.onerror=()=>res(null);
@@ -399,214 +573,225 @@ function downloadNewsPhoto(id){
   const n=APP_STATE.news.find(x=>x.id===id);if(!n)return;
   imgSrcToJpegFile(n.img,"mewar-janvani-"+id+".jpg").then(file=>{
     if(!file){toast("फोटो डाउनलोड नहीं हो सकी");return}
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(file);
-    a.download=file.name;
-    a.click();
-    toast("✅ खबर की फोटो गैलरी में डाउनलोड हो गई!");
+    const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();
+    toast("✅ लोगो वाली फोटो गैलरी में सेव हो गई!");
   });
 }
 
-/* Clean Single URL (Removes any accidental duplicate URL) */
+/* URL & Sharing */
 function cleanSingleUrl(raw){
   let u=(raw||"").trim();
   const m=u.match(/https?:\/\/[^\s\]\)]+/i);
-  if(m){
-    u=m[0];
-    const secondHttp=u.indexOf("http",8);
-    if(secondHttp>0)u=u.slice(0,secondHttp);
-  }
+  if(m){u=m[0];const s=u.indexOf("http",8);if(s>0)u=u.slice(0,s)}
   return u.replace(/\/+$/,"");
 }
-
 function getBaseUrl(){
-  if(location.protocol==="http:"||location.protocol==="https:"){
-    return(location.origin+location.pathname).replace(/\/+$/,"");
-  }
-  const u=cleanSingleUrl(APP_STATE.cfg.url||"https://dlpaliwal19-123.github.io/Mewar-janvaani-news-");
-  if(!u)return"";
-  return(/^https?:\/\//i.test(u)?u:"https://"+u).replace(/\/+$/,"");
+  if(location.protocol==="http:"||location.protocol==="https:")return(location.origin+location.pathname).replace(/\/+$/,"");
+  return cleanSingleUrl(APP_STATE.cfg.url||"https://dlpaliwal19-123.github.io/Mewar-janvaani-news-");
 }
-function getNewsUrl(id){
-  const b=getBaseUrl();
-  return b?`${b}${b.includes("?")?"&":"?"}n=${encodeURIComponent(id)}`:"";
-}
-function waOpen(txt){
-  const u="https://api.whatsapp.com/send?text="+encodeURIComponent(txt);
-  const w=window.open(u,"_blank");
-  if(!w)location.href=u;
-}
-function copyTxt(t){
-  const ta=document.createElement("textarea");
-  ta.value=t;document.body.appendChild(ta);ta.select();
-  document.execCommand("copy");ta.remove();
-}
+function getNewsUrl(id){const b=getBaseUrl();return b?`${b}${b.includes("?")?"&":"?"}n=${encodeURIComponent(id)}`:""}
+function copyTxt(t){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}
 
-async function shareApp(wa){
+/* Clean App Share — NO location, NO registration number, NO editor name */
+function shareApp(){
   const c=APP_STATE.cfg,b=getBaseUrl();
-  const txt=`📰 *${c.name}*\n"${c.tag}"\n📍 ${c.loc} | Reg: ${c.reg}\n✍️ संपादक: ${c.rep}${b?"\n\n📲 ऐप खोलें:\n"+b:""}`;
-  try{
-    const logoFile=await imgSrcToJpegFile(c.logo||SVG_LOGO,"mewar-janvani-logo.jpg");
-    if(logoFile&&navigator.canShare&&navigator.canShare({files:[logoFile]})){
-      await navigator.share({files:[logoFile],title:c.name,text:txt});
-      return;
-    }
-  }catch(e){if(e&&e.name==="AbortError")return}
-  if(wa||!navigator.share)waOpen(txt);
-  else navigator.share({title:c.name,text:txt,url:b||undefined}).catch(()=>waOpen(txt));
+  const txt=`📰 *${c.name}*\n"${c.tag}"${b?"\n\n📲 ऐप खोलें:\n"+b:""}`;
+  if(navigator.share)navigator.share({title:c.name,text:txt}).catch(()=>{});
+  else window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(txt),"_blank");
 }
 
 async function shareNews(id,mode){
   const n=APP_STATE.news.find(x=>x.id===id);if(!n)return;
   const u=getNewsUrl(id);
-  const txt=`🔴 *${APP_STATE.cfg.name}*\n*${n.title}*\n📍 ${n.city}, ${n.dist} | 📅 ${n.date}\n✍️ रिपोर्टर: ${n.rep}\n\n${n.body.slice(0,220)}${u?"\n\n📲 पूरी खबर पढ़ें:\n"+u:""}`;
-  if(mode==="copy"){
-    if(!u){toast("पहले Contact या Admin में लाइव वेबसाइट URL दर्ज करें");return}
-    copyTxt(u);toast("✅ छोटा डायरेक्ट लिंक कॉपी हो गया: "+u);
-    return;
+  const txt=`🔴 *${APP_STATE.cfg.name}*\n*${n.title}*\n📅 ${n.date}\n\n${n.body.slice(0,200)}${u?"\n\n📲 पूरी खबर पढ़ें:\n"+u:""}`;
+  if(mode==="copy"){copyTxt(u||txt);toast("✅ लिंक कॉपी हो गया!");return}
+  if(mode==="fb"){
+    window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u)+"&quote="+encodeURIComponent(n.title),"_blank");return;
   }
-  // Share actual news photo + caption + link together via Android Share Sheet (WhatsApp)
+  if(mode==="ig"){
+    copyTxt(txt);toast("✅ खबर कॉपी हो गई! अब Instagram पर पेस्ट करें।");
+    try{
+      const file=await imgSrcToJpegFile(n.img,"mewar-news-"+id+".jpg");
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:n.title,text:txt});return;
+      }
+    }catch(e){}
+    window.open("https://www.instagram.com/","_blank");return;
+  }
   try{
     const file=await imgSrcToJpegFile(n.img,"mewar-news-"+id+".jpg");
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:n.title,text:txt});
-      return;
+      await navigator.share({files:[file],title:n.title,text:txt});return;
     }
-  }catch(e){
-    if(e&&e.name==="AbortError")return;
-  }
-  // Fallback if APK WebView blocks file sharing
-  toast("ℹ️ फोटो सहित शेयर करने हेतु Chrome में खोलें या 'फोटो सेव' दबाएं");
-  waOpen(txt);
+  }catch(e){if(e&&e.name==="AbortError")return}
+  window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(txt),"_blank");
+}
+
+function toggleSave(id){
+  const i=SAVED_IDS.indexOf(id);
+  if(i>=0){SAVED_IDS.splice(i,1);toast("बुकमार्क से हटाया गया")}
+  else{SAVED_IDS.unshift(id);toast("✅ खबर Saved में सुरक्षित हो गई!")}
+  try{localStorage.setItem("mj_saved_ids",JSON.stringify(SAVED_IDS))}catch(e){}
+  renderAll();
+}
+
+function openInfo(type){
+  const c=APP_STATE.cfg;
+  const pages={
+    about:{t:"About Us",b:`<strong>${c.name}</strong> मेवाड़ अंचल व राजस्थान की विश्वसनीय, निष्पक्ष और तेज़ खबरों का डिजिटल मंच है।<br><br>हमारा उद्देश्य आमजन की आवाज़ को शासन-प्रशासन तक पहुँचाना और हर महत्वपूर्ण समाचार सबसे पहले आप तक पहुँचाना है।<br><br><strong>पंजीयन संख्या:</strong> ${c.reg}<br><strong>मुख्यालय:</strong> ${c.hq}`},
+    disclaimer:{t:"Disclaimer",b:`${c.name} पर प्रकाशित सभी समाचार संवाददाताओं, प्रेस विज्ञप्तियों और उपलब्ध सार्वजनिक स्रोतों के आधार पर तैयार किए जाते हैं। किसी भी सामग्री से संबंधित आपत्ति या संशोधन के लिए कृपया हमारे ईमेल <strong>${c.email}</strong> पर संपर्क करें।`},
+    privacy:{t:"Privacy Policy",b:`हम अपने पाठकों की निजता का सम्मान करते हैं। इस ऐप में उपयोगकर्ताओं से कोई संवेदनशील व्यक्तिगत जानकारी संग्रहित नहीं की जाती। बुकमार्क की गई खबरें केवल आपके फोन में सुरक्षित रहती हैं।`},
+    terms:{t:"Terms & Conditions",b:`इस पोर्टल की सभी खबरों, फोटो और वीडियो का कॉपीराइट <strong>${c.name}</strong> के पास सुरक्षित है। बिना अनुमति किसी भी सामग्री का व्यावसायिक उपयोग प्रतिबंधित है।`},
+    team:{t:"Our Team",b:`<strong>${c.name} ब्यूरो</strong><br>हमारी टीम बेगू, रावतभाटा, चित्तौड़गढ़ एवं मेवाड़ अंचल के विभिन्न क्षेत्रों से ताज़ा और सत्यापित खबरें आप तक पहुँचाने के लिए निरंतर कार्यरत है।`},
+    career:{t:"Career / संवाददाता जुड़ें",b:`यदि आप अपने गांव, कस्बे या शहर की खबरें ${c.name} पर भेजना चाहते हैं या हमारी टीम से जुड़ना चाहते हैं, तो कृपया WhatsApp नंबर <strong>${c.phone}</strong> या ईमेल <strong>${c.email}</strong> पर संपर्क करें।`}
+  };
+  const p=pages[type]||pages.about;
+  document.getElementById("infoTitle").textContent=p.t;
+  document.getElementById("infoBody").innerHTML=p.b;
+  document.getElementById("infoModal").classList.add("open");
 }
 
 function renderHeader(){
   const c=APP_STATE.cfg;
   document.body.classList.toggle("dark",!!APP_STATE.dark);
-  document.getElementById("tbtn").textContent=APP_STATE.dark?"☀️ लाइट":"🌙 मोड";
-  document.getElementById("logoImg").src=c.logo||SVG_LOGO;
-  document.getElementById("bName").textContent=c.name;
-  document.getElementById("bTag").textContent=c.tag;
+  document.getElementById("tbtn").textContent=APP_STATE.dark?"☀️":"🌙";
+  const lHtml=c.logo?`<img src="${c.logo}" alt="${c.name}">`:`<div class="sq-logo-top"><div class="sq-logo-main">मेवाड़ जनवाणी</div><div class="sq-logo-sub">न्यूज़</div></div><div class="sq-logo-bot">${c.tag}</div>`;
+  document.getElementById("logoBox").innerHTML=lHtml;
+  document.getElementById("ftLogoBox").innerHTML=c.logo?`<img src="${c.logo}" alt="${c.name}">`:`<div class="sq-logo-top" style="padding:5px 3px"><div style="font-size:12px;font-weight:900;color:#fff">मेवाड़ जनवाणी</div><div style="font-size:8px;font-weight:900;color:#fef08a">न्यूज़</div></div>`;
   document.getElementById("bLoc").textContent=c.loc;
   document.getElementById("bReg").textContent=c.reg;
-  document.getElementById("catBar").innerHTML=APP_STATE.cats.map(cat=>`<button type="button" class="pill ${UI.cat===cat?"act":""}" onclick="pickCat('${cat}')">${cat}</button>`).join("");
-  document.getElementById("brkMarq").textContent=APP_STATE.brk.join("   ★   ");
+  document.getElementById("ftName").textContent=c.name;
+  document.getElementById("ftTag").textContent=c.tag;
+  document.getElementById("ftCopyName").textContent=c.name;
+  document.getElementById("ftContact").innerHTML=`<div>${c.hq}</div><div>${c.phone}</div><div>${c.email}</div>`;
+  document.getElementById("catBar").innerHTML=APP_STATE.cats.map(cat=>`<button type="button" class="pill ${UI.cat===cat&&UI.view==='home'?"act":""}" onclick="pickCat('${cat}')">${cat}</button>`).join("");
+
+  // Continuous TOP Breaking News Ticker
+  const latestTitles=APP_STATE.news.filter(n=>n.st==="published").slice(0,8).map(n=>n.title);
+  const tickerList=[...new Set([...latestTitles,...APP_STATE.brk])].slice(0,10);
+  const itemsHtml=tickerList.map(t=>`<span class="brk-item">${t}</span>`).join("");
+  document.getElementById("brkMove").innerHTML=itemsHtml+itemsHtml;
 }
 
-function toggleDark(){APP_STATE.dark=!APP_STATE.dark;idbSet("mj_state",APP_STATE);try{localStorage.setItem("mj_news_v5",JSON.stringify(APP_STATE))}catch(e){}renderHeader()}
+function toggleDark(){APP_STATE.dark=!APP_STATE.dark;idbSet("mj_state",APP_STATE);try{localStorage.setItem("mj_news_v7",JSON.stringify(APP_STATE))}catch(e){}renderHeader()}
 function pickCat(c){UI.cat=c;UI.view="home";renderAll()}
 function goHome(){UI.cat="Home";UI.view="home";renderAll()}
-function goView(v){UI.view=v;renderAll()}
+function goView(v){UI.view=v;renderAll();window.scrollTo(0,0)}
 
 function editReg(){
   const v=prompt("नया रजिस्ट्रेशन नंबर दर्ज करें:",APP_STATE.cfg.reg);
-  if(v&&v.trim()){APP_STATE.cfg.reg=v.trim();saveState();renderHeader();toast("✅ रजिस्ट्रेशन नंबर ऑनलाइन अपडेट हो गया")}
+  if(v&&v.trim()){APP_STATE.cfg.reg=v.trim();saveState();renderHeader();toast("✅ रजिस्ट्रेशन नंबर अपडेट हो गया")}
 }
-
 async function uploadLogo(e){
   const f=e.target.files&&e.target.files[0];if(!f)return;
-  toast("लोगो अपलोड व ऑनलाइन सेव हो रहा है...");
-  APP_STATE.cfg.logo=await compressImg(f,280,0.84);
-  await saveState();renderHeader();
-  if(UI.view==="contact")renderContact();
-  if(document.getElementById("adminModal").classList.contains("open"))renderAdmin();
-  toast("✅ नया लोगो परमानेंट ऑनलाइन सेव हो गया!");
+  APP_STATE.cfg.logo=await compressImgWithWM(f,360,0.85,false);
+  await saveState();renderHeader();toast("✅ नया लोगो ऑनलाइन सेव हो गया!");
 }
-
 function openBreaking(){
   const b=APP_STATE.news.find(n=>n.st==="published"&&n.isBrk)||APP_STATE.news.find(n=>n.st==="published");
   if(b)openNews(b.id);
 }
 
-function cardHtml(n){
-  return `<div class="ncard">
-    <div style="flex:1;min-width:0;cursor:pointer" onclick="openNews('${n.id}')">
-      <div style="font-size:11px;font-weight:800;color:#d90429;margin-bottom:3px">${n.cat} • ${n.city}</div>
-      <div style="font-size:15px;font-weight:800;line-height:1.32;margin-bottom:4px">${n.title}</div>
-      <div style="font-size:11px;color:var(--dim)">${n.date} • ${n.rep}</div>
+const ICO_WA=`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 21.8 12c0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.2-1.8-.9-2-.9-.3-.1-.5-.2-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4-.1-.5s-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4z"/></svg>`;
+const ICO_FB=`<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12z"/></svg>`;
+const ICO_IG=`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>`;
+const ICO_CP=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>`;
+
+function cardHtml(n,rank){
+  const saved=SAVED_IDS.includes(n.id);
+  return `<article class="card">
+    <div class="media-box" onclick="openNews('${n.id}')">
+      <img src="${n.img}" alt="">
+      ${n.video?`<div class="vid-badge">▶ VIDEO</div>`:""}
+      ${rank?`<div class="trend-rank">🔥 #${rank}</div>`:""}
+      <div class="wm-badge"><div class="wm-badge-t">मेवाड़ जनवाणी</div><div class="wm-badge-b">न्यूज़</div></div>
     </div>
-    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
-      <img src="${n.img}" onclick="openNews('${n.id}')" alt="">
-      <div style="display:flex;gap:4px">
-        <button type="button" class="cbtn wa" onclick="shareNews('${n.id}','wa')">WhatsApp</button>
-        <button type="button" class="cbtn" title="लिंक कॉपी करें" onclick="shareNews('${n.id}','copy')">🔗</button>
+    <div class="card-body">
+      <div class="meta-row">
+        <span class="cat-tag">${n.cat}</span>
+        <span>📅 ${n.date}</span>
+        <span class="views-tag">👁️ ${parseInt(n.views)||0} views</span>
+      </div>
+      <div class="card-title" onclick="openNews('${n.id}')">${n.title}</div>
+      ${n.sub?`<div class="card-sub">${n.sub}</div>`:""}
+      <div class="share-bar">
+        <div class="share-icons">
+          <button type="button" class="s-ico wa" title="WhatsApp शेयर" onclick="shareNews('${n.id}','wa')">${ICO_WA}</button>
+          <button type="button" class="s-ico fb" title="Facebook शेयर" onclick="shareNews('${n.id}','fb')">${ICO_FB}</button>
+          <button type="button" class="s-ico ig" title="Instagram शेयर" onclick="shareNews('${n.id}','ig')">${ICO_IG}</button>
+          <button type="button" class="s-ico cp" title="लिंक कॉपी करें" onclick="shareNews('${n.id}','copy')">${ICO_CP}</button>
+        </div>
+        <button type="button" class="save-btn ${saved?'saved':''}" onclick="toggleSave('${n.id}')">${saved?'★ Saved':'☆ Save'}</button>
       </div>
     </div>
-  </div>`;
+  </article>`;
 }
 
 function renderHome(){
   const pub=APP_STATE.news.filter(n=>n.st==="published");
-  const list=UI.cat==="Home"?pub:pub.filter(n=>n.cat===UI.cat||n.city===UI.cat);
-  const hero=list.find(n=>n.hero)||list[0];
-  const rest=list.filter(n=>!hero||n.id!==hero.id);
-  let h="";
-  if(hero){
-    h+=`<div class="hero" onclick="openNews('${hero.id}')">
-      <img src="${hero.img}" alt="">
-      <div class="hov">
-        <span class="badge">${hero.cat}</span>
-        <div class="htitle">${hero.title}</div>
-        <div class="hmeta"><span>${hero.date} • ${hero.rep}</span><span>पूरी खबर पढ़ें →</span></div>
+  const list=UI.cat==="Home"?pub:UI.cat==="वीडियो"?pub.filter(n=>n.video||n.cat==="वीडियो"):pub.filter(n=>n.cat===UI.cat||n.city===UI.cat);
+  let sliderHtml="";
+  if(UI.cat==="Home"&&pub.length){
+    const top=pub.slice(0,5);
+    const cur=top[UI.slideIdx%top.length];
+    sliderHtml=`<div class="slider-wrap" id="liveSlider" onclick="openNews('${cur.id}')">
+      <img id="slImg" src="${cur.img}" alt="">
+      <div class="live-pill"><span class="dot" style="background:#fff"></span> LIVE UPDATE</div>
+      <div class="slider-dots" id="slDots">${top.map((_,i)=>`<span class="s-dot ${i===UI.slideIdx%top.length?'act':''}"></span>`).join("")}</div>
+      <div class="wm-badge"><div class="wm-badge-t">मेवाड़ जनवाणी</div><div class="wm-badge-b">न्यूज़</div></div>
+      <div class="slider-ov">
+        <div class="slider-title" id="slTitle">${cur.title}</div>
+        <div class="slider-meta" id="slMeta"><span>📅 ${cur.date}</span><span>👁️ ${parseInt(cur.views)||0} views</span></div>
       </div>
     </div>`;
   }
-  if(rest.length){
-    h+=`<div class="sech"><div class="sect">Top Stories</div><span style="font-size:11.5px;color:#d90429;font-weight:800">ताज़ा अपडेट</span></div>
-    <div class="hrow">${rest.slice(0,5).map(n=>`<div class="tcard" onclick="openNews('${n.id}')"><div style="flex:1;min-width:0"><div style="font-size:10.5px;font-weight:800;color:#d90429">${n.cat} • ${n.city}</div><div style="font-size:13.5px;font-weight:800;line-height:1.3;margin-top:2px">${n.title}</div></div><img src="${n.img}" alt=""></div>`).join("")}</div>
-    <div class="sech"><div class="sect">${UI.cat==="Home"?"ताज़ा समाचार":UI.cat+" की खबरें"}</div></div>
-    ${rest.map(cardHtml).join("")}`;
-  }else if(!hero){
-    h+=`<div class="panel" style="text-align:center;padding:28px">इस श्रेणी में अभी कोई खबर नहीं है।</div>`;
-  }
-  document.getElementById("mainView").innerHTML=h;
+  document.getElementById("mainView").innerHTML=list.length?
+    sliderHtml+
+    `<div class="sech"><div class="sect">${UI.cat==="Home"?"ताज़ा समाचार":UI.cat+" की खबरें"}</div><span style="font-size:11px;color:#dc2626;font-weight:800">${list.length} खबरें</span></div>`+
+    list.map(n=>cardHtml(n,0)).join("")
+    :`<div class="panel" style="text-align:center;padding:28px">इस श्रेणी में अभी कोई खबर नहीं है।</div>`;
 }
 
-function renderSections(){
-  document.getElementById("mainView").innerHTML=`<div class="panel">
-    <h2 style="font-size:18px;font-weight:900;margin-bottom:10px">सभी समाचार श्रेणियां</h2>
-    <div class="g2">${APP_STATE.cats.filter(c=>c!=="Home").map(c=>{
-      const cnt=APP_STATE.news.filter(n=>n.st==="published"&&(n.cat===c||n.city===c)).length;
-      return`<button type="button" class="panel" style="text-align:left;cursor:pointer;margin:0" onclick="pickCat('${c}')"><div style="font-weight:900;font-size:15px">${c}</div><div style="font-size:11.5px;color:#d90429;font-weight:700">${cnt} खबरें →</div></button>`;
-    }).join("")}</div>
-  </div>`;
+function renderTrending(){
+  const sorted=[...APP_STATE.news.filter(n=>n.st==="published")].sort((a,b)=>(parseInt(b.views)||0)-(parseInt(a.views)||0));
+  document.getElementById("mainView").innerHTML=`<div class="sech"><div class="sect">🔥 ट्रेंडिंग न्यूज़</div><span style="font-size:11px;color:#dc2626;font-weight:800">सबसे ज्यादा पढ़ी गईं</span></div>`+
+    sorted.map((n,i)=>cardHtml(n,i+1)).join("");
 }
 
 function renderSearch(){
   document.getElementById("mainView").innerHTML=`<div class="panel">
-    <h2 style="font-size:17px;font-weight:900;margin-bottom:8px">समाचार खोजें (Search News)</h2>
-    <input type="text" id="sq" class="fi" placeholder="हेडिंग, शहर (बेगू, रावतभाटा), रिपोर्टर लिखें..." oninput="doSearch()">
+    <h2 style="font-size:17px;font-weight:900;margin-bottom:8px">समाचार खोजें (Search)</h2>
+    <input type="text" id="sq" class="fi" placeholder="हेडिंग, शहर (बेगू, रावतभाटा) या विषय लिखें..." oninput="doSearch()">
   </div><div id="sres"></div>`;
   doSearch();
 }
 function doSearch(){
   const q=(document.getElementById("sq")?.value||"").trim().toLowerCase();
-  const res=APP_STATE.news.filter(n=>n.st==="published"&&(!q||[n.title,n.city,n.cat,n.rep,n.body].join(" ").toLowerCase().includes(q)));
-  document.getElementById("sres").innerHTML=res.map(cardHtml).join("")||`<div class="panel">कोई खबर नहीं मिली।</div>`;
+  const res=APP_STATE.news.filter(n=>n.st==="published"&&(!q||[n.title,n.city,n.cat,n.body].join(" ").toLowerCase().includes(q)));
+  document.getElementById("sres").innerHTML=res.map(n=>cardHtml(n,0)).join("")||`<div class="panel">कोई खबर नहीं मिली।</div>`;
 }
 
 async function onQPhoto(e){
   const f=e.target.files&&e.target.files[0];if(!f)return;
-  UI.qPhoto=await compressImg(f,550,0.75);
-  const im=document.getElementById("qPrev");
-  if(im){im.src=UI.qPhoto;im.classList.remove("hide")}
-  toast("✓ फोटो जुड़ गई है!");
+  UI.qPhoto=await compressImgWithWM(f,720,0.8,true);
+  const im=document.getElementById("qPrev");if(im){im.src=UI.qPhoto;im.classList.remove("hide")}
+  toast("✓ लोगो सहित फोटो जुड़ गई!");
 }
 
 function renderWrite(){
   const last=UI.lastId?APP_STATE.news.find(n=>n.id===UI.lastId):null;
   document.getElementById("mainView").innerHTML=`<div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <h2 style="font-size:18px;font-weight:900;color:#d90429">+ सीधी खबर लिखें व प्रकाशित करें</h2>
+      <h2 style="font-size:17.5px;font-weight:900;color:#dc2626">+ नई / वीडियो न्यूज़ प्रकाशित करें</h2>
       <button type="button" class="cbtn" onclick="openAdmin()">Admin →</button>
     </div>
     ${last?`<div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:12px;padding:11px;margin-bottom:12px;color:#065f46">
-      <div style="font-size:12px;font-weight:900">✅ खबर फोटो सहित परमानेंट ऑनलाइन प्रकाशित हो गई!</div>
+      <div style="font-size:12px;font-weight:900">✅ खबर ऑनलाइन प्रकाशित हो गई!</div>
       <div style="font-size:13.5px;font-weight:800;margin:4px 0">${last.title}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-        <button type="button" class="cbtn wa" onclick="shareNews('${last.id}','wa')">📲 फोटो सहित WhatsApp शेयर</button>
-        <button type="button" class="cbtn" onclick="shareNews('${last.id}','copy')">🔗 लिंक कॉपी</button>
-        <button type="button" class="cbtn" onclick="openNews('${last.id}')">👁️ खबर खोलें</button>
+        <button type="button" class="cbtn" style="background:#16a34a;color:#fff" onclick="shareNews('${last.id}','wa')">WhatsApp</button>
+        <button type="button" class="cbtn" style="background:#1877f2;color:#fff" onclick="shareNews('${last.id}','fb')">Facebook</button>
+        <button type="button" class="cbtn" onclick="openNews('${last.id}')">👁️ देखें</button>
       </div>
     </div>`:""}
     <div class="fg"><label class="fl">मुख्य हेडिंग *</label><input id="wt" class="fi" placeholder="खबर की मुख्य हेडिंग लिखें..."></div>
@@ -615,253 +800,213 @@ function renderWrite(){
       <div class="fg"><label class="fl">कैटेगरी</label><select id="wc" class="fs">${APP_STATE.cats.filter(c=>c!=="Home").map(c=>`<option>${c}</option>`).join("")}</select></div>
       <div class="fg"><label class="fl">शहर</label><input id="wcity" class="fi" value="बेगू"></div>
     </div>
-    <div class="g2">
-      <div class="fg"><label class="fl">जिला</label><input id="wdist" class="fi" value="चित्तौड़गढ़"></div>
-      <div class="fg"><label class="fl">रिपोर्टर</label><input id="wrep" class="fi" value="${APP_STATE.cfg.rep}"></div>
-    </div>
     <div class="fg"><label class="fl">पूरी खबर लिखें *</label><textarea id="wb" rows="4" class="ft" placeholder="पूरी खबर विस्तार से लिखें..."></textarea></div>
-    <div class="fg"><label class="fl">समाचार फोटो चुनें (Gallery से फोटो अपलोड करें)</label><input type="file" accept="image/*" class="fi" onchange="onQPhoto(event)"><img id="qPrev" class="hide" style="width:100%;max-height:170px;object-fit:cover;border-radius:10px;margin-top:6px"></div>
+    <div class="fg"><label class="fl">वीडियो न्यूज़ लिंक (वैकल्पिक — YouTube या MP4 लिंक)</label><input id="wvid" class="fi" placeholder="https://youtu.be/... या https://.../video.mp4"></div>
+    <div class="fg"><label class="fl">समाचार फोटो चुनें (कोने में लोगो अपने आप लगेगा)</label><input type="file" accept="image/*" class="fi" onchange="onQPhoto(event)"><img id="qPrev" class="hide" style="width:100%;max-height:170px;object-fit:cover;border-radius:10px;margin-top:6px"></div>
     <div style="display:flex;gap:14px;margin-bottom:10px;font-size:12.5px;font-weight:700">
-      <label><input type="checkbox" id="whero"> मुख्य बड़ी खबर (Hero)</label>
-      <label><input type="checkbox" id="wbrk"> BREAKING पट्टी में चलाएं</label>
+      <label><input type="checkbox" id="whero"> मुख्य खबर</label>
+      <label><input type="checkbox" id="wbrk" checked> BREAKING पट्टी में चलाएं</label>
     </div>
-    <button type="button" class="btn red" style="margin-bottom:8px" onclick="pubWrite('published')">🚀 सीधे प्रकाशित करें (Publish Now)</button>
+    <button type="button" class="btn red" style="margin-bottom:8px" onclick="pubWrite('published')">🚀 सीधे प्रकाशित करें</button>
     <div class="g2">
-      <button type="button" class="btn drk" onclick="pubWrite('draft')">💾 Draft सेव करें</button>
-      <button type="button" class="btn grn" onclick="pubWrite('wa')">📲 फोटो सहित WhatsApp शेयर</button>
+      <button type="button" class="btn drk" onclick="pubWrite('draft')">💾 Draft सेव</button>
+      <button type="button" class="btn grn" onclick="pubWrite('wa')">📲 सेव व WhatsApp</button>
     </div>
   </div>`;
 }
 
 async function pubWrite(mode){
-  const title=(document.getElementById("wt")?.value||"").trim();
-  if(!title){toast("कृपया मुख्य हेडिंग लिखें!");return}
+  const title=(document.getElementById("wt")?.value||"").trim();if(!title){toast("कृपया मुख्य हेडिंग लिखें!");return}
   const cat=document.getElementById("wc").value;
   const city=document.getElementById("wcity").value.trim()||"बेगू";
+  const video=(document.getElementById("wvid")?.value||"").trim();
   const st=mode==="draft"?"draft":"published";
   const hero=document.getElementById("whero").checked;
   const isBrk=document.getElementById("wbrk").checked;
-  if(hero&&st==="published")APP_STATE.news.forEach(n=>n.hero=false);
   if(isBrk&&st==="published"&&!APP_STATE.brk.includes(title))APP_STATE.brk.unshift(title);
   const id=String(100+APP_STATE.news.length+1)+"-"+String(Date.now()).slice(-2);
   APP_STATE.news.unshift({
-    id,title,sub:document.getElementById("ws").value.trim(),cat,city,
-    dist:document.getElementById("wdist").value.trim()||"चित्तौड़गढ़",
-    rep:document.getElementById("wrep").value.trim()||APP_STATE.cfg.rep,
-    date:istNow().dStr,body:document.getElementById("wb").value.trim()||title,
-    img:UI.qPhoto||mkBanner("#8b0000","#d90429",cat+" समाचार",city+" • मेवाड़ जनवाणी"),
-    hero,isBrk,st
+    id,title,sub:document.getElementById("ws").value.trim(),cat,city,dist:"चित्तौड़गढ़",
+    rep:"मेवाड़ जनवाणी ब्यूरो",date:istNow().dStr,
+    body:document.getElementById("wb").value.trim()||title,
+    img:UI.qPhoto||mkBanner("#8b0000","#dc2626",cat+" समाचार",city+" • मेवाड़ जनवाणी"),
+    video,views:1,hero,isBrk,st
   });
   UI.qPhoto="";UI.lastId=id;
-  await saveState();
-  renderHeader();
+  await saveState();renderHeader();
   if(mode==="wa"){renderWrite();shareNews(id,"wa")}
-  else{toast(st==="draft"?"✅ Draft में सेव हो गया":"✅ खबर परमानेंट ऑनलाइन प्रकाशित हो गई!");renderWrite()}
+  else{toast(st==="draft"?"✅ Draft में सेव हो गया":"✅ खबर ऑनलाइन प्रकाशित हो गई!");renderWrite()}
 }
 
-function renderContact(){
-  const c=APP_STATE.cfg,okMail=c.email.includes("@");
-  const waLink=`https://api.whatsapp.com/send?phone=91${c.phone.replace(/\D/g,"")}&text=${encodeURIComponent("नमस्ते "+c.name+", मैं समाचार भेजना चाहता/चाहती हूँ।")}`;
-  const ytUrl=`https://www.youtube.com/${c.yt.startsWith("@")?c.yt:"@"+c.yt}`;
-  const igUrl=`https://www.instagram.com/${c.insta.replace(/\s+/g,"").toLowerCase()}/`;
-  document.getElementById("mainView").innerHTML=`<div class="panel">
-    <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">
-      <img src="${c.logo}" style="width:64px;height:64px;border-radius:50%;border:2px solid #d90429;object-fit:cover">
-      <div><h2 style="font-size:18px;font-weight:900">${c.name}</h2><div style="font-size:12px;color:#d90429;font-weight:700">${c.tag}</div><div style="font-size:11px;color:var(--dim)">Reg: <strong>${c.reg}</strong></div></div>
+function renderMenu(){
+  const c=APP_STATE.cfg;
+  const savedList=APP_STATE.news.filter(n=>SAVED_IDS.includes(n.id));
+  document.getElementById("mainView").innerHTML=`
+    <div class="panel">
+      <h2 style="font-size:17px;font-weight:900;margin-bottom:8px">⭐ Saved (बुकमार्क की गई खबरें - ${savedList.length})</h2>
+      ${savedList.length?savedList.map(n=>`<div style="padding:8px 0;border-bottom:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:800;font-size:13.5px;cursor:pointer" onclick="openNews('${n.id}')">${n.title}</div><button type="button" class="cbtn" onclick="toggleSave('${n.id}')">हटाएं</button></div>`).join(""):`<div style="font-size:12.5px;color:var(--dim)">अभी कोई खबर सेव नहीं की गई है। किसी भी खबर पर '☆ Save' दबाएं।</div>`}
     </div>
-    <div class="fg" style="background:var(--muted);padding:10px;border-radius:10px"><div style="font-size:11px;color:var(--dim)">मुख्यालय एवं संपादक / रिपोर्टर</div><strong>📍 ${c.hq} • ✍️ ${c.rep}</strong></div>
-    <div class="fg" style="background:var(--muted);padding:10px;border-radius:10px"><div style="font-size:11px;color:var(--dim)">Email ID</div>${okMail?`<a href="mailto:${c.email}" style="font-weight:800;color:#1d4ed8">${c.email}</a>`:`<strong>${c.email}</strong> <span style="font-size:11px;color:#d90429">(लिंक सक्रिय करने हेतु Admin में @ वाला ईमेल लिखें)</span>`}</div>
-    <div class="g2">
-      <div class="fg" style="background:var(--muted);padding:10px;border-radius:10px"><div style="font-size:11px;color:var(--dim)">Instagram ID</div><a href="${igUrl}" target="_blank" style="font-weight:800;color:#db2777">${c.insta}</a></div>
-      <div class="fg" style="background:var(--muted);padding:10px;border-radius:10px"><div style="font-size:11px;color:var(--dim)">YouTube Channel</div><a href="${ytUrl}" target="_blank" style="font-weight:800;color:#d90429">${c.yt}</a></div>
+    <div class="panel">
+      <h2 style="font-size:17px;font-weight:900;margin-bottom:8px">सभी श्रेणियां</h2>
+      <div class="g2">${APP_STATE.cats.filter(x=>x!=="Home").map(x=>{
+        const cnt=APP_STATE.news.filter(n=>n.st==="published"&&(n.cat===x||n.city===x)).length;
+        return`<button type="button" class="cbtn" style="padding:10px;text-align:left" onclick="pickCat('${x}')"><strong>${x}</strong> (${cnt})</button>`;
+      }).join("")}</div>
     </div>
-    <a href="${waLink}" target="_blank" class="btn grn" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">💬 WhatsApp पर संपर्क करें (${c.phone})</a>
-    <button type="button" class="btn blu" style="margin-bottom:8px" onclick="exportHtml()">💾 बैकअप HTML फाइल डाउनलोड करें</button>
-    <button type="button" class="btn red" onclick="openAdmin()">🛡️ एडमिन पैनल खोलें (पासवर्ड: admin123)</button>
-  </div>`;
+    <div class="panel">
+      <h2 style="font-size:17px;font-weight:900;margin-bottom:8px">संपर्क करें (Contact)</h2>
+      <div class="fg" style="background:var(--muted);padding:10px;border-radius:10px">
+        <div style="font-size:15px;font-weight:900">${c.name}</div>
+        <div style="font-size:12px;color:#dc2626;font-weight:700">${c.tag}</div>
+        <div style="font-size:11.5px;margin-top:4px">📍 ${c.hq} • Reg: <strong>${c.reg}</strong></div>
+      </div>
+      <div class="fg" style="background:var(--muted);padding:10px;border-radius:10px;font-size:12.5px">
+        <div>📧 Email: <a href="mailto:${c.email}" style="color:#1d4ed8;font-weight:800">${c.email}</a></div>
+        <div style="margin-top:4px">📺 YouTube: <a href="https://www.youtube.com/${c.yt.startsWith('@')?c.yt:'@'+c.yt}" target="_blank" style="color:#dc2626;font-weight:800">${c.yt}</a></div>
+        <div style="margin-top:4px">📸 Instagram: <a href="https://www.instagram.com/${c.insta}/" target="_blank" style="color:#db2777;font-weight:800">${c.insta}</a></div>
+      </div>
+      <a href="https://api.whatsapp.com/send?phone=91${c.phone.replace(/\D/g,'')}" target="_blank" class="btn grn" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">💬 WhatsApp पर संपर्क करें (${c.phone})</a>
+      <button type="button" class="btn red" onclick="openAdmin()">🛡️ एडमिन पैनल खोलें</button>
+    </div>`;
 }
 
 function openNews(id){
   const n=APP_STATE.news.find(x=>x.id===id);if(!n)return;
-  const u=getNewsUrl(id);
+  UI.openArtId=id;
+  incViews(id);
+  const vidHtml=getVideoEmbed(n.video);
   document.getElementById("readerBody").innerHTML=`
-    <span class="badge">${n.cat}</span>
-    <h1 style="font-size:22px;font-weight:900;line-height:1.26;margin:6px 0">${n.title}</h1>
-    ${n.sub?`<p style="font-size:14px;font-weight:700;color:var(--sub);border-left:3px solid #d90429;padding-left:9px;margin-bottom:10px">${n.sub}</p>`:""}
-    <div style="font-size:12px;color:var(--dim);margin-bottom:10px">📅 ${n.date} • 📍 ${n.city}, ${n.dist} • ✍️ <strong>${n.rep}</strong></div>
-    <img src="${n.img}" style="width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin-bottom:12px">
-    <div id="artBody" style="font-size:${UI.font}px;line-height:1.7">${n.body.split("\n").map(p=>`<p style="margin-bottom:12px">${p}</p>`).join("")}</div>
+    <div class="meta-row">
+      <span class="cat-tag">${n.cat}</span>
+      <span>📅 ${n.date}</span>
+      <span class="views-tag">👁️ ${n.views} views</span>
+    </div>
+    <h1 style="font-size:21px;font-weight:900;line-height:1.28;margin:6px 0">${n.title}</h1>
+    ${n.sub?`<p style="font-size:13.5px;font-weight:700;color:var(--sub);border-left:3px solid #dc2626;padding-left:9px;margin-bottom:10px">${n.sub}</p>`:""}
+    ${vidHtml?vidHtml:`<div class="media-box" style="border-radius:12px;margin-bottom:12px"><img src="${n.img}" alt=""><div class="wm-badge"><div class="wm-badge-t">मेवाड़ जनवाणी</div><div class="wm-badge-b">न्यूज़</div></div></div>`}
+    <div id="artBody" style="font-size:${UI.font}px;line-height:1.72">${n.body.split("\n").map(p=>`<p style="margin-bottom:12px">${p}</p>`).join("")}</div>
     <div class="panel no-print" style="background:var(--muted);margin-top:14px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px">
-        <strong style="font-size:12px">छोटा डायरेक्ट लिंक (?n=${n.id}):</strong>
-        <button type="button" class="cbtn" onclick="downloadNewsPhoto('${n.id}')">🖼️ फोटो सेव करें</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:12.5px">इस खबर को शेयर करें:</strong>
+        <button type="button" class="cbtn" onclick="downloadNewsPhoto('${n.id}')">🖼️ लोगो वाली फोटो सेव</button>
       </div>
-      <div style="font-size:11.5px;margin-bottom:8px;word-break:break-all;color:var(--sub)">${u}</div>
+      <div class="g2" style="margin-bottom:8px">
+        <button type="button" class="btn grn" onclick="shareNews('${n.id}','wa')">WhatsApp</button>
+        <button type="button" class="btn fb" onclick="shareNews('${n.id}','fb')">Facebook</button>
+      </div>
       <div class="g2">
-        <button type="button" class="btn grn" onclick="shareNews('${n.id}','wa')">📲 फोटो + खबर WhatsApp</button>
-        <button type="button" class="btn drk" onclick="shareNews('${n.id}','copy')">🔗 छोटा लिंक कॉपी</button>
+        <button type="button" class="btn" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)" onclick="shareNews('${n.id}','ig')">Instagram</button>
+        <button type="button" class="btn drk" onclick="shareNews('${n.id}','copy')">🔗 लिंक कॉपी</button>
       </div>
     </div>`;
   document.getElementById("readerModal").classList.add("open");
+  renderAll();
 }
 
 function chgFont(d){UI.font=Math.max(13,Math.min(24,UI.font+d));const el=document.getElementById("artBody");if(el)el.style.fontSize=UI.font+"px"}
 function closeModal(id){document.getElementById(id).classList.remove("open")}
-
 function openAdmin(){document.getElementById("adminModal").classList.add("open");renderAdmin()}
 
 async function onAPhoto(e){
   const f=e.target.files&&e.target.files[0];if(!f)return;
-  UI.aPhoto=await compressImg(f,550,0.75);
+  UI.aPhoto=await compressImgWithWM(f,720,0.8,true);
   const im=document.getElementById("aPrev");if(im){im.src=UI.aPhoto;im.classList.remove("hide")}
-  toast("✓ फोटो तैयार है!");
+  toast("✓ लोगो सहित फोटो तैयार है!");
 }
 
 function renderAdmin(){
   const box=document.getElementById("adminBody");
   if(!UI.adminAuth){
-    box.innerHTML=`<div class="panel" style="max-width:380px;margin:24px auto">
+    box.innerHTML=`<div class="panel" style="max-width:360px;margin:24px auto">
       <h3 style="font-weight:900;margin-bottom:10px">एडमिन लॉगिन</h3>
-      <div class="fg"><label class="fl">पासवर्ड दर्ज करें (डिफ़ॉल्ट: admin123)</label><input type="password" id="apass" class="fi" value="admin123"></div>
+      <div class="fg"><label class="fl">पासवर्ड दर्ज करें</label><input type="password" id="apass" class="fi" value="admin123"></div>
       <button type="button" class="btn red" onclick="doLogin()">लॉगिन करें</button>
     </div>`;return;
   }
   const c=APP_STATE.cfg;
-  const pubC=APP_STATE.news.filter(n=>n.st==="published").length;
-  const drfC=APP_STATE.news.filter(n=>n.st==="draft").length;
-  const brkC=APP_STATE.news.filter(n=>n.isBrk).length;
+  const totalViews=APP_STATE.news.reduce((s,n)=>s+(parseInt(n.views)||0),0);
   const ed=UI.editId?APP_STATE.news.find(n=>n.id===UI.editId):null;
-
   box.innerHTML=`
     <div class="g4" style="margin-bottom:10px">
       <div class="stat"><strong>${APP_STATE.news.length}</strong><div style="font-size:10px">कुल खबरें</div></div>
-      <div class="stat"><strong>${pubC}</strong><div style="font-size:10px">प्रकाशित</div></div>
-      <div class="stat"><strong>${drfC}</strong><div style="font-size:10px">Draft</div></div>
-      <div class="stat"><strong>${brkC}</strong><div style="font-size:10px">Breaking</div></div>
+      <div class="stat"><strong>${totalViews}</strong><div style="font-size:10px">कुल Views</div></div>
+      <div class="stat"><strong>${APP_STATE.news.filter(n=>n.video).length}</strong><div style="font-size:10px">वीडियो</div></div>
+      <div class="stat"><strong>${APP_STATE.news.filter(n=>n.isBrk).length}</strong><div style="font-size:10px">Breaking</div></div>
     </div>
     <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
       <button type="button" class="pill ${UI.adminTab==='news'?'act':''}" onclick="UI.adminTab='news';UI.editId=null;renderAdmin()">सभी खबरें</button>
       <button type="button" class="pill ${UI.adminTab==='form'?'act':''}" onclick="UI.adminTab='form';UI.editId=null;UI.aPhoto='';renderAdmin()">+ नई/एडिट खबर</button>
-      <button type="button" class="pill ${UI.adminTab==='cfg'?'act':''}" onclick="UI.adminTab='cfg';renderAdmin()">सेटिंग्स व IDs</button>
-      <button type="button" class="pill" style="background:#16a34a;color:#fff" onclick="saveState().then(()=>toast('☁️ Firebase से सिंक हो गया!'))">☁️ Cloud Sync</button>
+      <button type="button" class="pill ${UI.adminTab==='cfg'?'act':''}" onclick="UI.adminTab='cfg';renderAdmin()">सेटिंग्स</button>
+      <button type="button" class="pill" style="background:#16a34a;color:#fff" onclick="saveState().then(()=>toast('☁️ Cloud Sync हो गया!'))">☁️ Sync</button>
     </div>
     ${UI.adminTab==="news"?APP_STATE.news.map(n=>`<div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <div style="flex:1;min-width:0">
-        <div style="font-size:10.5px;color:#d90429;font-weight:800">${n.st==="published"?"PUBLISHED":"DRAFT"} • ${n.cat} ${n.isBrk?"• BREAKING":""}</div>
-        <div style="font-weight:800;font-size:13.5px">${n.title}</div>
+        <div style="font-size:10.5px;color:#dc2626;font-weight:800">${n.st==="published"?"LIVE":"DRAFT"} • ${n.cat} • 👁️ ${n.views||0}</div>
+        <div style="font-weight:800;font-size:13px">${n.title}</div>
       </div>
       <div style="display:flex;gap:4px;flex-shrink:0">
         <button type="button" class="cbtn" onclick="startEdit('${n.id}')">✏️</button>
-        <button type="button" class="cbtn wa" onclick="togglePub('${n.id}')">${n.st==="published"?"Unpub":"Pub"}</button>
         <button type="button" class="cbtn" onclick="delNews('${n.id}')">🗑️</button>
       </div>
     </div>`).join(""):""}
     ${UI.adminTab==="form"?`<div class="panel">
-      <h3 style="font-weight:900;margin-bottom:8px">${ed?"खबर संपादित करें":"नई खबर प्रकाशित करें"}</h3>
       <div class="fg"><label class="fl">मुख्य हेडिंग *</label><input id="at" class="fi" value="${ed?ed.title.replace(/"/g,"&quot;"):""}"></div>
       <div class="fg"><label class="fl">सब-हेडिंग</label><input id="as" class="fi" value="${ed?(ed.sub||"").replace(/"/g,"&quot;"):""}"></div>
       <div class="g2">
         <div class="fg"><label class="fl">कैटेगरी</label><select id="ac" class="fs">${APP_STATE.cats.filter(x=>x!=="Home").map(x=>`<option ${ed&&ed.cat===x?"selected":""}>${x}</option>`).join("")}</select></div>
         <div class="fg"><label class="fl">शहर</label><input id="acity" class="fi" value="${ed?ed.city:"बेगू"}"></div>
       </div>
-      <div class="g2">
-        <div class="fg"><label class="fl">जिला</label><input id="adist" class="fi" value="${ed?ed.dist:"चित्तौड़गढ़"}"></div>
-        <div class="fg"><label class="fl">रिपोर्टर</label><input id="arep" class="fi" value="${ed?ed.rep:c.rep}"></div>
-      </div>
       <div class="fg"><label class="fl">पूरी खबर *</label><textarea id="ab" rows="4" class="ft">${ed?ed.body:""}</textarea></div>
+      <div class="fg"><label class="fl">वीडियो लिंक (YouTube / MP4)</label><input id="avid" class="fi" value="${ed?(ed.video||""):""}" placeholder="https://youtu.be/..."></div>
       <div class="fg"><label class="fl">फोटो चुनें</label><input type="file" accept="image/*" class="fi" onchange="onAPhoto(event)"><img id="aPrev" src="${UI.aPhoto||(ed?ed.img:"")}" class="${UI.aPhoto||ed?"":"hide"}" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:6px"></div>
-      <div style="display:flex;gap:14px;margin-bottom:10px;font-size:12.5px;font-weight:700">
-        <label><input type="checkbox" id="ahero" ${ed&&ed.hero?"checked":""}> मुख्य बड़ी खबर</label>
-        <label><input type="checkbox" id="abrk" ${ed&&ed.isBrk?"checked":""}> BREAKING न्यूज़</label>
-      </div>
-      <div class="g2">
-        <button type="button" class="btn red" onclick="saveAdminNews('published')">🚀 प्रकाशित करें</button>
-        <button type="button" class="btn drk" onclick="saveAdminNews('draft')">💾 Draft सेव</button>
-      </div>
+      <label style="display:block;margin-bottom:10px;font-size:12.5px;font-weight:700"><input type="checkbox" id="abrk" ${ed&&ed.isBrk?"checked":""}> BREAKING पट्टी में चलाएं</label>
+      <button type="button" class="btn red" onclick="saveAdminNews('published')">🚀 ऑनलाइन सेव व प्रकाशित करें</button>
     </div>`:""}
     ${UI.adminTab==="cfg"?`<div class="panel">
-      <div class="fg"><label class="fl">ओरिजिनल लोगो अपलोड / बदलें</label><input type="file" accept="image/*" class="fi" onchange="uploadLogo(event)"></div>
-      <div class="fg"><label class="fl">होस्टेड ऐप URL (GitHub Pages लिंक)</label><input id="c-url" class="fi" value="${cleanSingleUrl(c.url)}" placeholder="https://dlpaliwal19-123.github.io/Mewar-janvaani-news-"></div>
+      <div class="fg"><label class="fl">वेबसाइट URL</label><input id="c-url" class="fi" value="${cleanSingleUrl(c.url)}"></div>
       <div class="fg"><label class="fl">रजिस्ट्रेशन संख्या</label><input id="c-reg" class="fi" value="${c.reg}"></div>
-      <div class="fg"><label class="fl">मुख्य संपादक / रिपोर्टर</label><input id="c-rep" class="fi" value="${c.rep}"></div>
-      <div class="fg"><label class="fl">Email ID (अंग्रेजी में)</label><input id="c-mail" class="fi" value="${c.email}"></div>
-      <div class="fg"><label class="fl">Instagram ID (अंग्रेजी में)</label><input id="c-inst" class="fi" value="${c.insta}"></div>
-      <div class="fg"><label class="fl">YouTube Channel ID (अंग्रेजी में)</label><input id="c-yt" class="fi" value="${c.yt}"></div>
-      <div class="fg"><label class="fl">WhatsApp संपर्क नंबर</label><input id="c-ph" class="fi" value="${c.phone}"></div>
-      <button type="button" class="btn red" style="margin-bottom:8px" onclick="saveCfg()">✅ सभी सेटिंग्स ऑनलाइन सेव करें</button>
-      <div class="g2">
-        <button type="button" class="btn drk" onclick="exportJson()">📤 JSON बैकअप</button>
-        <label class="btn blu" style="text-align:center;display:block">📥 JSON रीस्टोर<input type="file" accept=".json" style="display:none" onchange="importJson(event)"></label>
-      </div>
+      <div class="fg"><label class="fl">Email ID</label><input id="c-mail" class="fi" value="${c.email}"></div>
+      <div class="fg"><label class="fl">Instagram ID</label><input id="c-inst" class="fi" value="${c.insta}"></div>
+      <div class="fg"><label class="fl">YouTube ID</label><input id="c-yt" class="fi" value="${c.yt}"></div>
+      <div class="fg"><label class="fl">WhatsApp नंबर</label><input id="c-ph" class="fi" value="${c.phone}"></div>
+      <button type="button" class="btn red" onclick="saveCfg()">✅ सेटिंग्स सेव करें</button>
     </div>`:""}`;
 }
 
 function doLogin(){if(document.getElementById("apass").value===APP_STATE.cfg.pass){UI.adminAuth=true;renderAdmin()}else toast("❌ गलत पासवर्ड")}
 function startEdit(id){UI.editId=id;UI.aPhoto="";UI.adminTab="form";renderAdmin()}
-async function togglePub(id){const n=APP_STATE.news.find(x=>x.id===id);if(n){n.st=n.st==="published"?"draft":"published";await saveState();renderAdmin();renderAll();toast("✅ स्थिति ऑनलाइन बदल दी गई")}}
 async function delNews(id){APP_STATE.news=APP_STATE.news.filter(x=>x.id!==id);await saveState();renderAdmin();renderAll();toast("खबर हटा दी गई")}
 
 async function saveAdminNews(st){
-  const title=(document.getElementById("at")?.value||"").trim();
-  if(!title){toast("कृपया मुख्य हेडिंग लिखें!");return}
+  const title=(document.getElementById("at")?.value||"").trim();if(!title){toast("हेडिंग लिखें!");return}
   const cat=document.getElementById("ac").value;
   const city=document.getElementById("acity").value.trim()||"बेगू";
-  const hero=document.getElementById("ahero").checked;
+  const video=(document.getElementById("avid")?.value||"").trim();
   const isBrk=document.getElementById("abrk").checked;
-  if(hero&&st==="published")APP_STATE.news.forEach(n=>n.hero=false);
-  if(isBrk&&st==="published"&&!APP_STATE.brk.includes(title))APP_STATE.brk.unshift(title);
+  if(isBrk&&!APP_STATE.brk.includes(title))APP_STATE.brk.unshift(title);
   if(UI.editId){
     const n=APP_STATE.news.find(x=>x.id===UI.editId);
-    if(n)Object.assign(n,{title,sub:document.getElementById("as").value.trim(),cat,city,dist:document.getElementById("adist").value.trim()||"चित्तौड़गढ़",rep:document.getElementById("arep").value.trim()||APP_STATE.cfg.rep,body:document.getElementById("ab").value.trim()||title,img:UI.aPhoto||n.img,hero,isBrk,st});
+    if(n)Object.assign(n,{title,sub:document.getElementById("as").value.trim(),cat,city,body:document.getElementById("ab").value.trim()||title,video,img:UI.aPhoto||n.img,isBrk,st});
   }else{
     APP_STATE.news.unshift({
       id:String(100+APP_STATE.news.length+1)+"-"+String(Date.now()).slice(-2),
-      title,sub:document.getElementById("as").value.trim(),cat,city,
-      dist:document.getElementById("adist").value.trim()||"चित्तौड़गढ़",
-      rep:document.getElementById("arep").value.trim()||APP_STATE.cfg.rep,
-      date:istNow().dStr,body:document.getElementById("ab").value.trim()||title,
-      img:UI.aPhoto||mkBanner("#8b0000","#d90429",cat+" समाचार",city+" • मेवाड़ जनवाणी"),
-      hero,isBrk,st
+      title,sub:document.getElementById("as").value.trim(),cat,city,dist:"चित्तौड़गढ़",
+      rep:"मेवाड़ जनवाणी ब्यूरो",date:istNow().dStr,body:document.getElementById("ab").value.trim()||title,
+      img:UI.aPhoto||mkBanner("#8b0000","#dc2626",cat+" समाचार",city),video,views:1,hero:false,isBrk,st
     });
   }
   UI.editId=null;UI.aPhoto="";UI.adminTab="news";
-  await saveState();renderAdmin();renderAll();
-  toast(st==="published"?"✅ खबर परमानेंट ऑनलाइन प्रकाशित हो गई!":"✅ Draft में सेव हो गई!");
+  await saveState();renderAdmin();renderAll();toast("✅ खबर ऑनलाइन सेव हो गई!");
 }
 
 async function saveCfg(){
   APP_STATE.cfg.url=cleanSingleUrl(document.getElementById("c-url").value);
   APP_STATE.cfg.reg=document.getElementById("c-reg").value.trim();
-  APP_STATE.cfg.rep=document.getElementById("c-rep").value.trim();
   APP_STATE.cfg.email=document.getElementById("c-mail").value.trim();
   APP_STATE.cfg.insta=document.getElementById("c-inst").value.trim();
   APP_STATE.cfg.yt=document.getElementById("c-yt").value.trim();
   APP_STATE.cfg.phone=document.getElementById("c-ph").value.trim();
-  await saveState();renderAll();toast("✅ सभी सेटिंग्स और IDs ऑनलाइन सेव हो गईं!");
-}
-
-function exportJson(){
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(APP_STATE,null,2)],{type:"application/json"}));
-  a.download="mewar-janvani-backup.json";a.click();
-}
-function importJson(e){
-  const f=e.target.files&&e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=async ev=>{try{const d=JSON.parse(ev.target.result);if(d&&d.cfg){APP_STATE=Object.assign(APP_STATE,d);await saveState();renderAdmin();renderAll();toast("✅ बैकअप रीस्टोर व ऑनलाइन सेव हो गया!")}}catch(err){toast("❌ अमान्य JSON फाइल")}};
-  r.readAsText(f);
-}
-
-function exportHtml(){
-  const clone=document.documentElement.cloneNode(true);
-  const sc=clone.querySelector("#LOCKED_DATA");
-  if(sc)sc.textContent=JSON.stringify(APP_STATE);
-  const blob=new Blob(["<!DOCTYPE html>\n"+clone.outerHTML],{type:"text/html;charset=utf-8"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="mewar-janvani-news.html";
-  a.click();
-  toast("✅ बैकअप HTML फाइल डाउनलोड हो गई!");
+  await saveState();renderAll();toast("✅ सेटिंग्स सेव हो गईं!");
 }
 
 function checkDeepLink(){
@@ -872,16 +1017,16 @@ function checkDeepLink(){
 
 function renderAll(){
   renderHeader();
-  ["home","sections","search","write","contact"].forEach(v=>{const b=document.getElementById("nb-"+v);if(b)b.classList.toggle("act",UI.view===v)});
+  ["home","trending","write","menu"].forEach(v=>{const b=document.getElementById("nb-"+v);if(b)b.classList.toggle("act",UI.view===v)});
   if(UI.view==="home")renderHome();
-  else if(UI.view==="sections")renderSections();
+  else if(UI.view==="trending")renderTrending();
   else if(UI.view==="search")renderSearch();
   else if(UI.view==="write")renderWrite();
-  else if(UI.view==="contact")renderContact();
+  else if(UI.view==="menu")renderMenu();
 }
 
 renderAll();
-initData().then(()=>{renderAll();checkDeepLink()});
+initData();
 </script>
 </body>
 </html>
